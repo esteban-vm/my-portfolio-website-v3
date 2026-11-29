@@ -26,7 +26,7 @@ export function ProjectModal({ project }: { project: Project }) {
     <Dialog onClose={router.back} ref={dialogRef}>
       <Content>
         <Details>
-          <h2 className='font-bold text-xl uppercase'>{project.title}</h2>
+          <h2 className='truncate font-bold text-xl uppercase'>{project.title}</h2>
           <hr className='mb-1.5 border-foreground/15 border-t' />
           <p>{project.description}</p>
         </Details>
