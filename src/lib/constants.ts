@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
     screenshot: '',
   },
   {
-    title: 'Juego de conecta 4',
+    title: 'Conecta 4',
     description:
       'Versión web simple del juego de conectar 4 puntos de forma seguida tanto de forma vertical o diagonal; hecho con Vite, React y TypeScript. Se puede jugar por turnos de 2 jugadores o contra la máquina.',
     slug: 'project_8',
