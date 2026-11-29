@@ -26,9 +26,9 @@ export function ProjectModal({ project }: { project: Project }) {
     <Dialog onClose={router.back} ref={dialogRef}>
       <Content>
         <Details>
-          <h2 className='truncate font-bold text-xl uppercase'>{project.title}</h2>
+          <Title>{project.title}</Title>
           <hr className='mb-1.5 border-foreground/15 border-t' />
-          <p>{project.description}</p>
+          <p className='text-sm leading-tight'>{project.description}</p>
         </Details>
         <Form method='dialog'>
           <Button title={t('close_button')} type='submit'>
@@ -42,8 +42,9 @@ export function ProjectModal({ project }: { project: Project }) {
   )
 }
 
-const Dialog = tw.dialog`-translate-1/2 top-1/2 left-1/2 h-full max-h-[calc(100dvh-(--spacing(4)))] w-[calc(100%-(--spacing(4)))] max-w-6xl rounded-2xl border border-foreground/30 bg-transparent p-2 backdrop-blur-sm backdrop:bg-background/75`
+const Dialog = tw.dialog`-translate-1/2 top-1/2 left-1/2 h-full max-h-[calc(100dvh-(--spacing(4)))] w-[calc(100%-(--spacing(4)))] max-w-6xl rounded-2xl border border-foreground/30 bg-background-content p-2 backdrop-blur-sm backdrop:bg-background/75`
 const Content = tw.div`flex size-full flex-col gap-2 text-foreground lg:flex-col-reverse`
-const Details = tw.div`fade-in grow overflow-y-auto rounded-xl border border-foreground/15 bg-background fill-mode-forwards px-3 py-1.5 duration-1000 motion-safe:animate-in`
+const Details = tw.div`fade-in grow overflow-y-auto rounded-xl border border-foreground/30 bg-background fill-mode-forwards px-3 py-1.5 duration-1000 motion-safe:animate-in`
+const Title = tw.h2`truncate font-semibold font-wellfleet text-xl uppercase`
 const Form = tw.form`shrink-0 self-center lg:self-end`
 const Button = tw.button`flex size-12 cursor-pointer items-center justify-center rounded-lg border border-foreground/30 bg-background hover:bg-background-content [&_svg]:size-3/5`
