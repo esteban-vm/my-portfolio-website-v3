@@ -24,6 +24,10 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   }
 }
 
+export async function generateStaticParams() {
+  return PROJECTS.slice(0, 3).map((project) => ({ slug: project.slug }))
+}
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params
 
