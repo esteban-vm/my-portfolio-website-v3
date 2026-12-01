@@ -1,3 +1,4 @@
+/* eslint-disable tailwindcss/no-custom-classname */
 import type { SVGProps } from 'react'
 
 export interface IconProps extends SVGProps<SVGSVGElement> {

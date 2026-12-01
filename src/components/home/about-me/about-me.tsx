@@ -12,14 +12,14 @@ export async function AboutMe() {
       <Subtitle>{t('subtitle')}</Subtitle>
       <Text>
         {t.rich('about', {
-          name: NAME.slice(0, NAME.indexOf(' ')),
           important: (chunks) => <span className='font-semibold'>{chunks}</span>,
+          name: NAME.slice(0, NAME.indexOf(' ')),
         })}
       </Text>
     </GridCard>
   )
 }
 
-const Title = tw.h2`font-bold font-wellfleet text-2xl uppercase lg:text-3xl`
-const Subtitle = tw.h3`mb-2 line-clamp-1 font-wellfleet text-foreground/80 text-lg uppercase lg:text-xl`
-const Text = tw.p`text-balance text-foreground/70 text-sm`
+const Title = tw.h2`font-wellfleet text-2xl font-bold uppercase lg:text-3xl`
+const Subtitle = tw.h3`mb-2 line-clamp-1 font-wellfleet text-lg text-foreground/80 uppercase lg:text-xl`
+const Text = tw.p`text-sm text-balance text-foreground/70`

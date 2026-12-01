@@ -1,6 +1,6 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "@teispace/next-themes/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@teispace/next-themes/tailwind.css';
 
 :root {
   --background: #f7f7f7;
@@ -26,10 +26,10 @@
 }
 
 * {
-  @apply scroll-smooth scrollbar-thin scrollbar-thumb-foreground/30;
+  @apply scrollbar-thin scrollbar-thumb-foreground/30 scroll-smooth;
 
   &:focus-visible {
-    @apply outline-foreground/50 outline-1 outline-offset-2;
+    @apply outline-1 outline-offset-2 outline-foreground/50;
   }
 
   &::selection {

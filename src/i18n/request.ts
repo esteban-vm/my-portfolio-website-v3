@@ -1,7 +1,7 @@
 import type { Locale } from 'next-intl'
-import { cookies, headers } from 'next/headers'
 import { hasLocale } from 'next-intl'
 import { getRequestConfig } from 'next-intl/server'
+import { cookies, headers } from 'next/headers'
 import { LOCALE_COOKIE, LOCALES } from '@/lib/constants'
 
 export default getRequestConfig(async () => {

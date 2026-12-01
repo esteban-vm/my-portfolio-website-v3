@@ -1,5 +1,5 @@
-import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
+import Link from 'next/link'
 import { TbError404 } from 'react-icons/tb'
 
 export async function NotFound({ title }: { title: string }) {

@@ -11,7 +11,7 @@ export function ThemeButton() {
   use(browser())
 
   const t = useTranslations('header.theme_button')
-  const { resolvedTheme, theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme, theme } = useTheme()
 
   const onThemeChange = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark')

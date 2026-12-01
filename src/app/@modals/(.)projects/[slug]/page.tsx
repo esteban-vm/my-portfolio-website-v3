@@ -1,5 +1,5 @@
-import type { ProjectPageProps } from '@/app/projects/[slug]/page'
 import { notFound } from 'next/navigation'
+import type { ProjectPageProps } from '@/app/projects/[slug]/page'
 import { ProjectModal } from '@/components/projects'
 import { PROJECTS } from '@/lib/constants'
 

@@ -1,9 +1,9 @@
 'use server'
 
 import type { AxiosResponse } from 'axios'
-import type { WeatherError, WeatherResponse } from '@/types/weather'
 import { cache } from 'react'
 import { z } from 'zod'
+import type { WeatherError, WeatherResponse } from '@/types/weather'
 import { getInstance } from '@/lib/api'
 import { LOCALES } from '@/lib/constants'
 import { safeClient } from '@/lib/safe-action'
@@ -15,8 +15,8 @@ export const getWeather = safeClient.inputSchema(z.object({ lang: z.enum(LOCALES
 
     const { data } = await instance.request<WeatherResponse, AxiosResponse<WeatherResponse, WeatherError>>({
       method: 'GET',
-      signal: controller.signal,
       params: { lang: parsedInput.lang },
+      signal: controller.signal,
     })
 
     return data

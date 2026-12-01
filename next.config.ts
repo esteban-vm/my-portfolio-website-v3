@@ -2,31 +2,31 @@ import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 
 const nextConfig: NextConfig = {
-  typedRoutes: true,
-  devIndicators: false,
-  cacheComponents: true,
-  partialPrefetching: true,
-  reactCompiler: true,
   allowedDevOrigins: ['*.ouicu.app'],
-  images: {
-    unoptimized: true,
-    qualities: [75, 100],
-  },
-  experimental: {
-    typedEnv: true,
-  },
+  cacheComponents: true,
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
+  devIndicators: false,
+  experimental: {
+    typedEnv: true,
+  },
+  images: {
+    qualities: [75, 100],
+    unoptimized: true,
+  },
+  partialPrefetching: true,
+  reactCompiler: true,
+  transpilePackages: ['@teispace/next-themes'],
   turbopack: {
     rules: {
       '*.css': {
-        loaders: ['@tailwindcss/turbopack'],
         as: '*.css',
+        loaders: ['@tailwindcss/turbopack'],
       },
     },
   },
-  transpilePackages: ['@teispace/next-themes'],
+  typedRoutes: true,
 }
 
 const withNextIntl = createNextIntlPlugin()

@@ -11,7 +11,7 @@ export function DateTime() {
   const locale = useLocale()
   const [time, setTime] = useState('')
   const [date, setDate] = useState('')
-  const { execute, result, isPending } = useAction(getWeather)
+  const { execute, isPending, result } = useAction(getWeather)
 
   useEffect(() => {
     execute({ lang: locale })
@@ -22,16 +22,16 @@ export function DateTime() {
     const tz = result.data.location.tz_id
 
     const timeFormat = new Intl.DateTimeFormat(locale, {
-      timeZone: tz,
       hour: '2-digit',
-      minute: '2-digit',
       hour12: false,
+      minute: '2-digit',
+      timeZone: tz,
     })
 
     const dateFormat = new Intl.DateTimeFormat(locale, {
-      timeZone: tz,
       day: '2-digit',
       month: '2-digit',
+      timeZone: tz,
       year: 'numeric',
     })
 
@@ -54,7 +54,7 @@ export function DateTime() {
 
   const { temp_c } = result.data.current
   const { text } = result.data.current.condition
-  const { name, country } = result.data.location
+  const { country, name } = result.data.location
 
   return (
     <>

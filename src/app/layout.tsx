@@ -15,23 +15,23 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('metadata')
 
   return {
+    authors: { name: NAME, url: 'https://github.com/esteban-vm' },
+    description: t('description'),
+    generator: 'Next.js',
+    keywords: [t('keywords.1'), t('keywords.2'), t('keywords.3'), t('keywords.4')],
     title: {
       default: t('title.default'),
       template: t('title.template'),
     },
-    description: t('description'),
-    keywords: [t('keywords.1'), t('keywords.2'), t('keywords.3'), t('keywords.4')],
-    authors: { name: NAME, url: 'https://github.com/esteban-vm' },
-    generator: 'Next.js',
   }
 }
 
 export const viewport: Viewport = {
-  width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
   viewportFit: 'cover',
+  width: 'device-width',
 }
 
 export default async function RootLayout({ children, modals }: LayoutProps<'/'>) {
@@ -78,6 +78,7 @@ export default async function RootLayout({ children, modals }: LayoutProps<'/'>)
   )
 }
 
+// eslint-disable-next-line tailwindcss/no-custom-classname
 const Background = tw.div`grid-bg fixed inset-0 size-full overflow-auto bg-background text-foreground motion-safe:animate-grid-move`
 const Container = tw.div`relative mx-auto flex min-h-full w-full max-w-7xl flex-col px-2 font-geist`
 const Content = tw.div`mt-4 mb-2 flex grow flex-col items-center justify-center`

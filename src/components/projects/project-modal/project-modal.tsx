@@ -1,12 +1,12 @@
 'use client'
 
-import type { Project } from '@/types/projects'
-import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { useRouter } from 'next/navigation'
 import { use, useEffect, useRef } from 'react'
 import { browser, createPortal } from 'react-dom'
 import { IoArrowBackSharp, IoCloseSharp } from 'react-icons/io5'
 import tw from 'tailwind-styled-components'
+import type { Project } from '@/types/projects'
 import { MODAL_ROOT_ID } from '@/lib/constants'
 
 export function ProjectModal({ project }: { project: Project }) {
@@ -27,7 +27,7 @@ export function ProjectModal({ project }: { project: Project }) {
       <Content>
         <Details>
           <Title>{project.title}</Title>
-          <hr className='mb-1.5 border-foreground/15 border-t' />
+          <hr className='mb-1.5 border-t border-foreground/15' />
           <p className='text-sm leading-tight'>{project.description}</p>
         </Details>
         <Form method='dialog'>
@@ -42,9 +42,9 @@ export function ProjectModal({ project }: { project: Project }) {
   )
 }
 
-const Dialog = tw.dialog`-translate-1/2 top-1/2 left-1/2 h-full max-h-[calc(100dvh-(--spacing(4)))] w-[calc(100%-(--spacing(4)))] max-w-6xl rounded-2xl border border-foreground/10 bg-background-content p-2 backdrop-blur-sm backdrop:bg-background/75`
+const Dialog = tw.dialog`top-1/2 left-1/2 h-full max-h-[calc(100dvh-(--spacing(4)))] w-[calc(100%-(--spacing(4)))] max-w-6xl -translate-1/2 rounded-2xl border border-foreground/10 bg-background-content p-2 backdrop-blur-sm backdrop:bg-background/75`
 const Content = tw.div`flex size-full flex-col gap-2 text-foreground lg:flex-col-reverse`
-const Details = tw.div`fade-in grow overflow-y-auto rounded-xl bg-background fill-mode-forwards px-3 py-1.5 ring-1 ring-foreground/10 duration-1000 motion-safe:animate-in`
-const Title = tw.h2`truncate font-semibold font-wellfleet text-sky-600 text-xl uppercase dark:text-sky-400`
+const Details = tw.div`grow overflow-y-auto rounded-xl bg-background px-3 py-1.5 ring-1 ring-foreground/10 duration-1000 fill-mode-forwards fade-in motion-safe:animate-in`
+const Title = tw.h2`truncate font-wellfleet text-xl font-semibold text-sky-600 uppercase dark:text-sky-400`
 const Form = tw.form`shrink-0 self-center lg:self-end`
 const Button = tw.button`flex size-12 cursor-pointer items-center justify-center rounded-lg bg-background ring-1 ring-foreground/10 hover:bg-background-content [&_svg]:size-3/5`

@@ -4,20 +4,20 @@ import tw from 'tailwind-styled-components'
 import { cn } from '@/lib/utils'
 
 interface SocialLinkProps {
-  title: string
-  subtitle: string
-  href: string
   className: string
+  href: string
   icon: IconType
+  subtitle: string
+  title: string
 }
 
-export function SocialLink({ title, subtitle, href, className, icon: Icon }: SocialLinkProps) {
+export function SocialLink({ className, href, icon: Icon, subtitle, title }: SocialLinkProps) {
   return (
     <Wrapper href={href} rel='noopener' target='_blank'>
       <Icon className={cn('size-8 shrink-0 rounded-sm dark:bg-white', className)} />
       <div className='grow'>
-        <p className='font-bold text-sm'>{title}</p>
-        <p className='line-clamp-1 text-current/60 text-xs'>{subtitle}</p>
+        <p className='text-sm font-bold'>{title}</p>
+        <p className='line-clamp-1 text-xs text-current/60'>{subtitle}</p>
       </div>
       <FaExternalLinkAlt className='size-4 shrink-0 text-current/60' />
     </Wrapper>

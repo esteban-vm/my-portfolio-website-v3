@@ -40,4 +40,4 @@ export async function ContactMe() {
 
 const Content = tw.div`mx-auto flex w-full max-w-md flex-col`
 const Title = tw.h2`mb-2 line-clamp-1 font-wellfleet text-lg uppercase lg:text-xl`
-const Label = tw.h3`text-foreground/75 text-sm`
+const Label = tw.h3`text-sm text-foreground/75`

@@ -5,7 +5,7 @@ export default function HomePage() {
   return (
     <main className='grid grow gap-2 md:grid-cols-4 lg:grid-cols-3'>
       {/* About Me */}
-      <section className='not-md:order-3 order-first md:col-span-2 lg:col-span-1'>
+      <section className='order-first not-md:order-3 md:col-span-2 lg:col-span-1'>
         <Home.AboutMe />
       </section>
 
@@ -15,19 +15,19 @@ export default function HomePage() {
       </section>
 
       {/* Date Time */}
-      <section className='not-md:order-first order-3 md:col-span-2 lg:col-span-1'>
+      <section className='order-3 not-md:order-first md:col-span-2 lg:col-span-1'>
         <GridCard>
           <Home.DateTime />
         </GridCard>
       </section>
 
       {/* Contact Me */}
-      <section className='not-md:order-last order-4 md:col-span-2'>
+      <section className='order-4 not-md:order-last md:col-span-2'>
         <Home.ContactMe />
       </section>
 
       {/* Projects */}
-      <section className='not-md:order-4 order-last md:col-span-full'>
+      <section className='order-last not-md:order-4 md:col-span-full'>
         <Home.MyProjects />
       </section>
     </main>
