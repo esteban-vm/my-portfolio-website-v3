@@ -41,6 +41,7 @@ export default async function RootLayout({ children, modals }: LayoutProps<'/'>)
   return (
     <html
       className={`${Geist.variable} ${Wellfleet.variable} h-full antialiased`}
+      data-scroll-behavior='smooth'
       dir='ltr'
       lang={locale}
       suppressHydrationWarning
