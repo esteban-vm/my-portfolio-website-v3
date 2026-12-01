@@ -1,12 +1,12 @@
 'use client'
 
+import type { Project } from '@/types/projects'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { use, useEffect, useRef } from 'react'
 import { browser, createPortal } from 'react-dom'
 import { IoArrowBackSharp, IoCloseSharp } from 'react-icons/io5'
 import tw from 'tailwind-styled-components'
-import type { Project } from '@/types/projects'
 import { MODAL_ROOT_ID } from '@/lib/constants'
 
 export function ProjectModal({ project }: { project: Project }) {

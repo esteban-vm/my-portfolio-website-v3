@@ -14,9 +14,20 @@ const eslintConfig = defineConfig([
   globalIgnores(['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts']),
   {
     rules: {
+      /** @type {import('eslint-plugin-perfectionist').SortImportsOptions} */
       'perfectionist/sort-imports': [
         'warn',
         {
+          groups: [
+            'type-import',
+            'type-internal',
+            ['type-parent', 'type-sibling', 'type-index'],
+            ['value-builtin', 'value-external'],
+            'value-internal',
+            ['value-parent', 'value-sibling', 'value-index'],
+            'ts-equals-import',
+            'unknown',
+          ],
           newlinesBetween: 0,
           order: 'asc',
           sortSideEffects: true,
