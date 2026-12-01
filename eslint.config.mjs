@@ -11,14 +11,7 @@ const eslintConfig = defineConfig([
   perfectionist.configs['recommended-natural'],
   tailwindcss.configs.recommended,
   prettier,
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    'node_modules',
-    '.next/**',
-    'out/**',
-    'build/**',
-    'next-env.d.ts',
-  ]),
+  globalIgnores(['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts']),
   {
     rules: {
       'perfectionist/sort-imports': [
@@ -34,7 +27,7 @@ const eslintConfig = defineConfig([
     settings: {
       /** @type {import('eslint-plugin-tailwindcss').PluginSettings} */
       tailwindcss: {
-        cssConfigPath: './src/styles/css/globals.css',
+        cssConfigPath: 'src/styles/css/globals.css',
       },
     },
   },
