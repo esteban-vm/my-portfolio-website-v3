@@ -8,7 +8,7 @@ export function MyProjects() {
     <GridCard className='items-start'>
       <ProjectContainer>
         {PROJECTS.map((project) => (
-          <ProjectLink key={project.slug} project={project} />
+          <ProjectLink key={crypto.randomUUID()} {...project} />
         ))}
       </ProjectContainer>
     </GridCard>
