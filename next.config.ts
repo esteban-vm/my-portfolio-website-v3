@@ -2,8 +2,6 @@ import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ['*.ouicu.app'],
-  cacheComponents: true,
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
@@ -15,7 +13,6 @@ const nextConfig: NextConfig = {
     qualities: [75, 100],
     unoptimized: true,
   },
-  partialPrefetching: true,
   reactCompiler: true,
   transpilePackages: ['@teispace/next-themes'],
   turbopack: {
