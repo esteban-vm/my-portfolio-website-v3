@@ -3,8 +3,6 @@ import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { PROJECTS } from '@/lib/constants'
 
-export const instant = false
-
 export type ProjectPageProps = PageProps<'/projects/[slug]'>
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {

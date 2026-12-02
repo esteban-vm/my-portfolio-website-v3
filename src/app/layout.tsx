@@ -9,8 +9,6 @@ import { CONTAINER_ID, MODAL_ROOT_ID, NAME, THEME_COOKIE, THEME_STORAGE } from '
 import { Geist, Wellfleet } from '@/lib/fonts'
 import '@/styles/css/globals.css'
 
-export const instant = false
-
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('metadata')
 
