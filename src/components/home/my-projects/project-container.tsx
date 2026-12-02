@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import tw from 'tailwind-styled-components'
-import { PROJECTS } from '@/lib/constants'
+import { BASE_PROJECTS } from '@/lib/constants'
 
 export function ProjectContainer({ children }: { children: ReactNode }) {
   const [count, setCount] = useState(3)
@@ -24,7 +24,7 @@ export function ProjectContainer({ children }: { children: ReactNode }) {
     let newCount: number
 
     if (scrollTop > 0) {
-      newCount = Math.min(PROJECTS.length, 3 + linksScrolled)
+      newCount = Math.min(BASE_PROJECTS.length, 3 + linksScrolled)
     } else if (scrollTop < 0) {
       newCount = Math.max(3, 3 - Math.floor(Math.abs(linksScrolled)))
     } else {
@@ -45,7 +45,7 @@ export function ProjectContainer({ children }: { children: ReactNode }) {
   return (
     <>
       <Title>
-        {t('title')} ({count}/{PROJECTS.length})
+        {t('title')} ({count}/{BASE_PROJECTS.length})
       </Title>
       <Wrapper ref={wrapperRef}>{children}</Wrapper>
     </>
