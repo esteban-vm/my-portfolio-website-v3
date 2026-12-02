@@ -3,7 +3,11 @@ import { notFound } from 'next/navigation'
 import { ProjectModal } from '@/components/projects'
 import { PROJECTS } from '@/lib/constants'
 
-export { generateMetadata, generateStaticParams } from '@/app/projects/[slug]/page'
+export { generateMetadata } from '@/app/projects/[slug]/page'
+
+export function generateStaticParams() {
+  return PROJECTS.map((project) => ({ slug: project.slug }))
+}
 
 export default async function ProjectModalPage({ params }: ProjectPageProps) {
   const { slug } = await params
