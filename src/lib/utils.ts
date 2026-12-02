@@ -6,3 +6,14 @@ export function cn(...inputs: ClassValue[]) {
   // eslint-disable-next-line tailwindcss/no-custom-classname
   return twMerge(clsx(inputs))
 }
+
+export function createSlug(title: string) {
+  return title
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+}
