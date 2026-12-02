@@ -26,7 +26,7 @@ export default function HomePage() {
         <Home.ContactMe />
       </section>
 
-      {/* Projects */}
+      {/* My Projects */}
       <section className='order-last not-md:order-4 md:col-span-full'>
         <Home.MyProjects />
       </section>
