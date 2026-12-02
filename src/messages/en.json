@@ -55,7 +55,48 @@
   },
   "my_projects": {
     "title": "Projects",
-    "not_found": "Project not found"
+    "not_found": "Project not found",
+    "list": {
+      "1": {
+        "title": "Teslo Shop"
+      },
+      "2": {
+        "title": "VidTube"
+      },
+      "3": {
+        "title": "Nextflix"
+      },
+      "4": {
+        "title": "AI Chatbot"
+      },
+      "5": {
+        "title": "Instagram Clone"
+      },
+      "6": {
+        "title": "Image Searcher"
+      },
+      "7": {
+        "title": "Calculator"
+      },
+      "8": {
+        "title": "Connect 4"
+      },
+      "9": {
+        "title": "Card Game"
+      },
+      "10": {
+        "title": "Zombie Game"
+      },
+      "11": {
+        "title": "Survival Game"
+      },
+      "12": {
+        "title": "Landing Page 1"
+      },
+      "13": {
+        "title": "Landing Page 2"
+      }
+    }
   },
   "project_modal": {
     "close_button": "Back to home"

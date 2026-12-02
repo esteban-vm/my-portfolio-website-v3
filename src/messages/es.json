@@ -55,7 +55,48 @@
   },
   "my_projects": {
     "title": "Proyectos",
-    "not_found": "Proyecto no encontrado"
+    "not_found": "Proyecto no encontrado",
+    "list": {
+      "1": {
+        "title": "Teslo Shop"
+      },
+      "2": {
+        "title": "VidTube"
+      },
+      "3": {
+        "title": "Nextflix"
+      },
+      "4": {
+        "title": "Chatbot de IA"
+      },
+      "5": {
+        "title": "Clon de Instagram"
+      },
+      "6": {
+        "title": "Buscador de Imágenes"
+      },
+      "7": {
+        "title": "Calculadora"
+      },
+      "8": {
+        "title": "Conecta 4"
+      },
+      "9": {
+        "title": "Juego de Cartas"
+      },
+      "10": {
+        "title": "Juego de Zombies"
+      },
+      "11": {
+        "title": "Juego de Supervivencia"
+      },
+      "12": {
+        "title": "Página de destino ficticia 1"
+      },
+      "13": {
+        "title": "Página de destino ficticia 2"
+      }
+    }
   },
   "project_modal": {
     "close_button": "Volver a inicio"
