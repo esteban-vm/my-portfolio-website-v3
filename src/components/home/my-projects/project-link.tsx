@@ -3,15 +3,13 @@ import Link from 'next/link'
 import { BsArrowsFullscreen } from 'react-icons/bs'
 import tw from 'tailwind-styled-components'
 
-type ProjectLinkProps = Pick<Project, 'description' | 'slug' | 'title'>
-
-export function ProjectLink({ description, slug, title }: ProjectLinkProps) {
+export function ProjectLink({ project }: { project: Project }) {
   return (
-    <Link href={`/projects/${slug}`} passHref scroll={false}>
+    <Link href={`/projects/${project.slug}`} passHref scroll={false}>
       <Wrapper>
         <div className='h-full grow'>
-          <Title style={{ counterIncrement: 'section' }}>{title}</Title>
-          <Description>{description}</Description>
+          <Title style={{ counterIncrement: 'section' }}>{project.title}</Title>
+          <Description>{project.description}</Description>
         </div>
         <Icon $as={BsArrowsFullscreen} />
       </Wrapper>
