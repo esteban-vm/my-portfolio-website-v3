@@ -6,7 +6,12 @@ const prettierConfig = {
   bracketSpacing: true,
   endOfLine: 'lf',
   jsxSingleQuote: true,
-  plugins: ['prettier-plugin-tailwindcss'],
+  plugins: [
+    'prettier-plugin-tailwindcss',
+    'prettier-plugin-tailwind-styled-components',
+    'prettier-plugin-classnames',
+    'prettier-plugin-merge',
+  ],
   printWidth: 120,
   semi: false,
   singleQuote: true,

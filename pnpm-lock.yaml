@@ -241,9 +241,18 @@ importers:
       prettier:
         specifier: ^3.10.1
         version: 3.10.1
+      prettier-plugin-classnames:
+        specifier: ^0.10.5
+        version: 0.10.5(prettier@3.10.1)
+      prettier-plugin-merge:
+        specifier: ^0.10.2
+        version: 0.10.2(prettier@3.10.1)
+      prettier-plugin-tailwind-styled-components:
+        specifier: ^3.0.0
+        version: 3.0.0(prettier-plugin-tailwindcss@0.8.1(@ianvs/prettier-plugin-sort-imports@4.7.1(content-tag@4.3.0)(prettier-plugin-ember-template-tag@2.1.8(prettier@3.10.1))(prettier@3.10.1))(prettier@3.10.1))(prettier@3.10.1)
       prettier-plugin-tailwindcss:
         specifier: ^0.8.1
-        version: 0.8.1(prettier@3.10.1)
+        version: 0.8.1(@ianvs/prettier-plugin-sort-imports@4.7.1(content-tag@4.3.0)(prettier-plugin-ember-template-tag@2.1.8(prettier@3.10.1))(prettier@3.10.1))(prettier@3.10.1)
       tailwind-merge:
         specifier: ^3.7.0
         version: 3.7.0
@@ -475,6 +484,25 @@ packages:
     resolution:
       { integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ== }
     engines: { node: '>=18.18' }
+
+  '@ianvs/prettier-plugin-sort-imports@4.7.1':
+    resolution:
+      { integrity: sha512-jmTNYGlg95tlsoG3JLCcuC4BrFELJtLirLAkQW/71lXSyOhVt/Xj7xWbbGcuVbNq1gwWgSyMrPjJc9Z30hynVw== }
+    peerDependencies:
+      '@prettier/plugin-oxc': ^0.0.4 || ^0.1.0
+      '@vue/compiler-sfc': 2.7.x || 3.x
+      content-tag: ^4.0.0
+      prettier: 2 || 3 || ^4.0.0-0
+      prettier-plugin-ember-template-tag: ^2.1.0
+    peerDependenciesMeta:
+      '@prettier/plugin-oxc':
+        optional: true
+      '@vue/compiler-sfc':
+        optional: true
+      content-tag:
+        optional: true
+      prettier-plugin-ember-template-tag:
+        optional: true
 
   '@img/colour@1.1.0':
     resolution:
@@ -1563,6 +1591,10 @@ packages:
     resolution:
       { integrity: sha512-ZUAKhKlkCOrIGKc8cj7zek9s9z1mveHif/25nUshI2BzCRzF7KH7KHa+Lnh2ubq+e1tIlaFuP763mzW4qVoehg== }
 
+  content-tag@4.3.0:
+    resolution:
+      { integrity: sha512-SJEtsq8d2OyV/uzv0L48yEbsAL62HOfHg+t2pq3c86Xess39ujW+Uf/zO0Lec4Ny0wwbcxCLPcs99ZYA/Fv1QQ== }
+
   content-type@2.1.0:
     resolution:
       { integrity: sha512-mj7UPXE0jaqaOsukNZRUEfEi2AcL7C/vwmwcHV0O97eO1E1pxBZuyjlZrx5seTaNBg1U6+o35wpa35Qfcc+7ag== }
@@ -1642,6 +1674,11 @@ packages:
     resolution:
       { integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ== }
     engines: { node: '>=8' }
+
+  diff@5.2.2:
+    resolution:
+      { integrity: sha512-vtcDfH3TOjP8UekytvnHH1o1P4FcUdt4eQ1Y+Abap1tk/OB2MWQvcwS2ClCd1zuIhc3JKOx6p3kod8Vfys3E+A== }
+    engines: { node: '>=0.3.1' }
 
   doctrine@2.1.0:
     resolution:
@@ -2690,6 +2727,45 @@ packages:
       { integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g== }
     engines: { node: '>= 0.8.0' }
 
+  prettier-plugin-classnames@0.10.5:
+    resolution:
+      { integrity: sha512-+KbnIXWA6hcDmywQrHb+uxeiGjMFPveYzY3EekDVUbYYT6LzPqxB3lmuQ/vFv6Zy8n7x6fdVceEe/IFXpSvrlg== }
+    engines: { node: '>=18' }
+    peerDependencies:
+      '@prettier/plugin-oxc': '*'
+      prettier: ^3
+      prettier-plugin-astro: '*'
+      prettier-plugin-svelte: '*'
+    peerDependenciesMeta:
+      '@prettier/plugin-oxc':
+        optional: true
+      prettier-plugin-astro:
+        optional: true
+      prettier-plugin-svelte:
+        optional: true
+
+  prettier-plugin-ember-template-tag@2.1.8:
+    resolution:
+      { integrity: sha512-ioLdBFoZ11kuiuFF9/bGwHgzjiU3vQVOF1rQhcuEqGc1jmKBH+G3i3BL2yHGum2Z2IQOE/7MPstYo5iAU0Uhlw== }
+    engines: { node: 18.* || >= 20 }
+    peerDependencies:
+      prettier: '>= 3.0.0'
+
+  prettier-plugin-merge@0.10.2:
+    resolution:
+      { integrity: sha512-xhAlEdQgkNLZHSQ5YRKmuptWi3Sa6bKeC2QdHpPAoA3Yaoddo08euCVtuk3w+sLOhbj/097cftsiueBwyUywOA== }
+    engines: { node: '>=18' }
+    peerDependencies:
+      prettier: ^3
+
+  prettier-plugin-tailwind-styled-components@3.0.0:
+    resolution:
+      { integrity: sha512-vlY/LX6KYfchbf+1KsYzNc1WEFFqhTq4WsYofuU8HIqmnA8kybRDX3q8cAlabV55MeCNdue0DCeS3CvTWQrC/w== }
+    engines: { node: '>=20.19' }
+    peerDependencies:
+      prettier: ^3
+      prettier-plugin-tailwindcss: ^0.8
+
   prettier-plugin-tailwindcss@0.8.1:
     resolution:
       { integrity: sha512-iaFMYqDsE4ffdDkn5qup0j5f2aCEBFZrdrZnvu9QKTlWx/iGPeQ4HHu7b7fCPMxeo9nwQBiOAh2nSypdFYWJkw== }
@@ -3383,6 +3459,21 @@ snapshots:
   '@humanwhocodes/module-importer@1.0.1': {}
 
   '@humanwhocodes/retry@0.4.3': {}
+
+  '@ianvs/prettier-plugin-sort-imports@4.7.1(content-tag@4.3.0)(prettier-plugin-ember-template-tag@2.1.8(prettier@3.10.1))(prettier@3.10.1)':
+    dependencies:
+      '@babel/generator': 7.29.16
+      '@babel/parser': 7.29.15
+      '@babel/traverse': 7.29.16
+      '@babel/types': 7.29.15
+      prettier: 3.10.1
+      semver: 7.8.5
+    optionalDependencies:
+      content-tag: 4.3.0
+      prettier-plugin-ember-template-tag: 2.1.8(prettier@3.10.1)
+    transitivePeerDependencies:
+      - supports-color
+    optional: true
 
   '@img/colour@1.1.0':
     optional: true
@@ -4135,6 +4226,9 @@ snapshots:
 
   confbox@0.3.2: {}
 
+  content-tag@4.3.0:
+    optional: true
+
   content-type@2.1.0: {}
 
   convert-source-map@2.0.0: {}
@@ -4192,6 +4286,8 @@ snapshots:
   delayed-stream@1.0.0: {}
 
   detect-libc@2.1.2: {}
+
+  diff@5.2.2: {}
 
   doctrine@2.1.0:
     dependencies:
@@ -5212,9 +5308,39 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-tailwindcss@0.8.1(prettier@3.10.1):
+  prettier-plugin-classnames@0.10.5(prettier@3.10.1):
     dependencies:
       prettier: 3.10.1
+      zod: 4.6.7
+
+  prettier-plugin-ember-template-tag@2.1.8(prettier@3.10.1):
+    dependencies:
+      '@babel/traverse': 7.29.16
+      content-tag: 4.3.0
+      prettier: 3.10.1
+    transitivePeerDependencies:
+      - supports-color
+    optional: true
+
+  prettier-plugin-merge@0.10.2(prettier@3.10.1):
+    dependencies:
+      diff: 5.2.2
+      prettier: 3.10.1
+
+  prettier-plugin-tailwind-styled-components@3.0.0(prettier-plugin-tailwindcss@0.8.1(@ianvs/prettier-plugin-sort-imports@4.7.1(content-tag@4.3.0)(prettier-plugin-ember-template-tag@2.1.8(prettier@3.10.1))(prettier@3.10.1))(prettier@3.10.1))(prettier@3.10.1):
+    dependencies:
+      prettier: 3.10.1
+      prettier-plugin-tailwindcss: 0.8.1(@ianvs/prettier-plugin-sort-imports@4.7.1(content-tag@4.3.0)(prettier-plugin-ember-template-tag@2.1.8(prettier@3.10.1))(prettier@3.10.1))(prettier@3.10.1)
+    optionalDependencies:
+      react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
+      tailwind-styled-components: 2.2.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+
+  prettier-plugin-tailwindcss@0.8.1(@ianvs/prettier-plugin-sort-imports@4.7.1(content-tag@4.3.0)(prettier-plugin-ember-template-tag@2.1.8(prettier@3.10.1))(prettier@3.10.1))(prettier@3.10.1):
+    dependencies:
+      prettier: 3.10.1
+    optionalDependencies:
+      '@ianvs/prettier-plugin-sort-imports': 4.7.1(content-tag@4.3.0)(prettier-plugin-ember-template-tag@2.1.8(prettier@3.10.1))(prettier@3.10.1)
 
   prettier@3.10.1: {}
 
