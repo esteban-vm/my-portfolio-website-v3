@@ -1,14 +1,16 @@
-import { PROJECTS } from '@/lib/constants'
+import { getProjects } from '@/actions'
 import { GridCard } from '@/styles/styled'
 import { ProjectContainer } from './project-container'
 import { ProjectLink } from './project-link'
 
-export function MyProjects() {
+export async function MyProjects() {
+  const { data: projects } = await getProjects()
+
   return (
     <GridCard className='items-start'>
       <ProjectContainer>
-        {PROJECTS.map((project) => (
-          <ProjectLink key={crypto.randomUUID()} {...project} />
+        {projects?.map((project) => (
+          <ProjectLink key={crypto.randomUUID()} project={project} />
         ))}
       </ProjectContainer>
     </GridCard>
