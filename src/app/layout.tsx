@@ -61,7 +61,8 @@ export default async function RootLayout({ children, modals }: LayoutProps<'/'>)
           themes={['light', 'dark']}
         >
           <NextIntlClientProvider>
-            <Background>
+            {/* eslint-disable-next-line tailwindcss/no-custom-classname */}
+            <Background className='grid-bg'>
               <Container id={CONTAINER_ID}>
                 <Header />
                 <Content>{children}</Content>
@@ -77,7 +78,34 @@ export default async function RootLayout({ children, modals }: LayoutProps<'/'>)
   )
 }
 
-// eslint-disable-next-line tailwindcss/no-custom-classname
-const Background = tw.div`grid-bg fixed inset-0 size-full overflow-auto bg-background text-foreground motion-safe:animate-grid-move`
-const Container = tw.div`relative mx-auto flex min-h-full w-full max-w-7xl flex-col px-2 font-geist`
-const Content = tw.div`mt-4 mb-2 flex grow flex-col items-center justify-center`
+const Background = tw.div`
+  fixed
+  inset-0
+  size-full
+  overflow-auto
+  bg-background
+  text-foreground
+  motion-safe:animate-grid-move
+`
+
+const Container = tw.div`
+  relative
+  mx-auto
+  flex
+  min-h-full
+  w-full
+  max-w-7xl
+  flex-col
+  px-2
+  font-geist
+`
+
+const Content = tw.div`
+  mt-4
+  mb-2
+  flex
+  grow
+  flex-col
+  items-center
+  justify-center
+`

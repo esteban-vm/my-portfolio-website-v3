@@ -10,16 +10,36 @@ export async function AboutMe() {
     <GridCard className='items-start'>
       <Title>{NAME}</Title>
       <Subtitle>{t('subtitle')}</Subtitle>
-      <Text>
+      <About>
         {t.rich('about', {
           important: (chunks) => <span className='font-semibold'>{chunks}</span>,
           name: NAME.slice(0, NAME.indexOf(' ')),
         })}
-      </Text>
+      </About>
     </GridCard>
   )
 }
 
-const Title = tw.h2`font-wellfleet text-2xl font-bold uppercase lg:text-3xl`
-const Subtitle = tw.h3`mb-2 line-clamp-1 font-wellfleet text-lg text-foreground/80 uppercase lg:text-xl`
-const Text = tw.p`text-sm text-balance text-foreground/70`
+const Title = tw.h2`
+  font-wellfleet
+  text-2xl
+  font-bold
+  uppercase
+  lg:text-3xl
+`
+
+const Subtitle = tw.h3`
+  mb-2
+  line-clamp-1
+  font-wellfleet
+  text-lg
+  text-foreground/80
+  uppercase
+  lg:text-xl
+`
+
+const About = tw.p`
+  text-sm
+  text-balance
+  text-foreground/70
+`

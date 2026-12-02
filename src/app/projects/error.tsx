@@ -28,4 +28,15 @@ export default function ProjectError({ error, retry }: ProjectErrorProps) {
   )
 }
 
-const Button = tw.button`cursor-pointer rounded-lg border border-foreground/30 bg-transparent px-3 py-2 transition hover:opacity-80 active:scale-95`
+const Button = tw.button`
+  cursor-pointer
+  rounded-lg
+  border
+  border-foreground/30
+  bg-transparent
+  px-3
+  py-2
+  transition
+  hover:opacity-80
+  active:scale-95
+`

@@ -18,6 +18,32 @@ export async function CallToAction() {
   )
 }
 
-const Title = tw.h1`text-3xl font-bold text-balance lg:text-4xl`
-const Subtitle = tw.h2`text-lg text-pretty text-foreground/80 lg:text-xl`
-const Button = tw.button`flex cursor-pointer items-center gap-2 rounded-md bg-teal-600 px-3 py-1.5 text-sm text-background-content hover:opacity-80 active:scale-[99%] dark:bg-teal-400`
+const Title = tw.h1`
+  text-3xl
+  font-bold
+  text-balance
+  lg:text-4xl
+`
+
+const Subtitle = tw.h2`
+  text-lg
+  text-pretty
+  text-foreground/80
+  lg:text-xl
+`
+
+const Button = tw.button`
+  flex
+  cursor-pointer
+  items-center
+  gap-2
+  rounded-md
+  bg-teal-600
+  px-3
+  py-1.5
+  text-sm
+  text-background-content
+  hover:opacity-80
+  active:scale-[99%]
+  dark:bg-teal-400
+`

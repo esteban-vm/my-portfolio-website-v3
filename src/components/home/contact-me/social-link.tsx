@@ -24,4 +24,18 @@ export function SocialLink({ className, href, icon: Icon, subtitle, title }: Soc
   )
 }
 
-const Wrapper = tw.a`flex w-1/2 items-center justify-center gap-1.5 rounded-lg bg-background px-3 py-2 font-geist ring-1 ring-foreground/10 hover:bg-background-content`
+const Wrapper = tw.a`
+  flex
+  w-1/2
+  items-center
+  justify-center
+  gap-1.5
+  rounded-lg
+  bg-background
+  px-3
+  py-2
+  font-geist
+  ring-1
+  ring-foreground/10
+  hover:bg-background-content
+`

@@ -52,5 +52,20 @@ export function ProjectContainer({ children }: { children: ReactNode }) {
   )
 }
 
-const Title = tw.h2`mb-2 font-wellfleet text-lg uppercase lg:text-xl`
-const Wrapper = tw.div`h-52 w-full snap-y snap-mandatory overflow-y-auto rounded-lg ring-1 ring-foreground/10`
+const Title = tw.h2`
+  mb-2
+  font-wellfleet
+  text-lg
+  uppercase
+  lg:text-xl
+`
+const Wrapper = tw.div`
+  h-52
+  w-full
+  snap-y
+  snap-mandatory
+  overflow-y-auto
+  rounded-lg
+  ring-1
+  ring-foreground/10
+`

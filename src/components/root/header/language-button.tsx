@@ -32,4 +32,12 @@ export function LanguageButton() {
   )
 }
 
-const Flag = tw.svg`absolute top-0 left-0 -translate-x-1/6 -translate-y-1/4 scale-110 brightness-125`
+const Flag = tw.svg`
+  absolute
+  top-0
+  left-0
+  -translate-x-1/6
+  -translate-y-1/4
+  scale-110
+  brightness-125
+`
