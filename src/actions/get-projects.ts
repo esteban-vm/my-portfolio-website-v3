@@ -14,7 +14,7 @@ export const getProjects = safeClient.action(
     const projectList: Pick<Project, 'description' | 'title'>[] = [
       {
         description:
-          'Tienda virtual de ropas ficticia hecha con Next.js App Router, DaisyUI (TailwindCSS), TypeScript, Prisma ORM y PostgreSQL. Cuenta con exploración del catálogo de artículos en base al género, autenticación de clientes y administradores, protección de rutas, permisos basados en roles y cambio de tema a claro u oscuro según preferencias del usuario. Los datos son traídos de una base de datos PostgreSQL externa alojada en NeonDB y las imágenes de productos nuevos se suben a una nube de Cloudinary',
+          'Tienda virtual de ropas ficticia hecha con Next.js App Router, DaisyUI (TailwindCSS), TypeScript, Prisma ORM y PostgreSQL. Cuenta con exploración del catálogo de artículos en base al género, autenticación de clientes y administradores, protección de rutas, permisos basados en roles y cambio de tema a claro u oscuro según preferencias del usuario. Los datos son traídos de una base de datos PostgreSQL externa alojada en NeonDB y las imágenes de productos nuevos se suben a una nube de Cloudinary.',
         title: t('1.title'),
       },
       {
@@ -34,7 +34,7 @@ export const getProjects = safeClient.action(
       },
       {
         description:
-          'Clon de Instagram hecho con Next.js App Router, DaisyUI (TailwindCSS), TypeScript, Prisma ORM y PostgreSQL. Cuenta con autenticación básica (correo electrónico con contraseña), exploración de fotos, posibilidad de cambio de tema (claro/oscuro) e idioma (inglés/español)',
+          'Clon de Instagram hecho con Next.js App Router, DaisyUI (TailwindCSS), TypeScript, Prisma ORM y PostgreSQL. Cuenta con autenticación básica (correo electrónico con contraseña), exploración de fotos, posibilidad de cambio de tema (claro/oscuro) e idioma (inglés/español).',
         title: t('5.title'),
       },
       {
@@ -59,7 +59,7 @@ export const getProjects = safeClient.action(
       },
       {
         description:
-          'Juego simple de disparos a zombies hecho con Vite, TypeScript y PixiJS. Se usó programación orientada a objetos para el desarrollo, además de la API de Canvas HTML. Se puede jugar tanto en móvil como en PC, y cuenta con variedad de enemigos, música, efectos de sonido y de clima y barra de salud del jugador',
+          'Juego simple de disparos a zombies hecho con Vite, TypeScript y PixiJS. Se usó programación orientada a objetos para el desarrollo, además de la API de Canvas HTML. Se puede jugar tanto en móvil como en PC, y cuenta con variedad de enemigos, música, efectos de sonido y de clima y barra de salud del jugador.',
         title: t('10.title'),
       },
       {
