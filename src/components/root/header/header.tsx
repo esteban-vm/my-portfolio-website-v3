@@ -1,4 +1,4 @@
-import NextLink from 'next/link'
+import Link from 'next/link'
 import { Suspense } from 'react'
 import { AiOutlineLoading3Quarters } from 'react-icons/ai'
 import tw from 'tailwind-styled-components'
@@ -8,9 +8,9 @@ import { ThemeButton } from './theme-button'
 export function Header() {
   return (
     <Wrapper>
-      <Link $as={NextLink} href='/'>
+      <Anchor $as={Link} href='/'>
         <span className='align-top text-3xl'>E</span>
-      </Link>
+      </Anchor>
       <div className='flex gap-1.5'>
         <LanguageButton />
         <Suspense
@@ -43,7 +43,7 @@ const Wrapper = tw.header`
   backdrop-blur-xs
 `
 
-const Link = tw.a`
+const Anchor = tw.a`
   flex
   aspect-square
   w-12
