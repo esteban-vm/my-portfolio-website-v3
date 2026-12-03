@@ -4,7 +4,7 @@
       "default": "My portfolio | {name}",
       "template": "{name} - %s"
     },
-    "description": "My portfolio website",
+    "description": "Front-End developer with experience in building dynamic web applications using React/Next.js, TypeScript and Tailwind CSS. I'm focused on creating responsive and performance-optimized interfaces, ensuring an excellent user experience (UX) throughout the entire development cycle.",
     "keywords": {
       "1": "Front-End Developer",
       "2": "Web Design",

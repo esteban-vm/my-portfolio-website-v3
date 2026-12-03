@@ -4,7 +4,7 @@
       "default": "Mi portafolio | {name}",
       "template": "{name} - %s"
     },
-    "description": "Mi portafolio web",
+    "description": "Desarrollador Front-End con experiencia en la construcción de aplicaciones web dinámicas utilizando React/Next.js, TypeScript y Tailwind CSS. Mi enfoque está en crear interfaces adaptables y optimizadas para el rendimiento, asegurando una excelente experiencia de usuario (UX) en todo el ciclo de desarrollo.",
     "keywords": {
       "1": "Desarrollador Front-End",
       "2": "Diseño Web",
