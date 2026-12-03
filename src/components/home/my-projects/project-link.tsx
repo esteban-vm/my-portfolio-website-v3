@@ -31,6 +31,7 @@ const Wrapper = tw.div`
   py-1
   hover:bg-background-content
 `
+
 const Title = tw.span`
   line-clamp-1
   font-wellfleet
@@ -40,6 +41,7 @@ const Title = tw.span`
   before:content-[counter(section)_"._"]
   dark:text-sky-400
 `
+
 const Description = tw.p`
   line-clamp-2
   text-justify
@@ -49,6 +51,7 @@ const Description = tw.p`
   text-foreground/80
   md:text-left
 `
+
 const Icon = tw.svg`
   size-4
   shrink-0
