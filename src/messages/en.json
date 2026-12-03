@@ -1,8 +1,8 @@
 {
   "metadata": {
     "title": {
-      "default": "My portfolio | Home",
-      "template": "My portfolio | %s"
+      "default": "My portfolio | {name}",
+      "template": "{name} - %s"
     },
     "description": "My portfolio website",
     "keywords": {

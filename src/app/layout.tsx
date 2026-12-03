@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
     generator: 'Next.js',
     keywords: [t('keywords.1'), t('keywords.2'), t('keywords.3'), t('keywords.4')],
     title: {
-      default: t('title.default'),
-      template: t('title.template'),
+      default: t('title.default', { name: NAME }),
+      template: t('title.template', { name: NAME }),
     },
   }
 }
