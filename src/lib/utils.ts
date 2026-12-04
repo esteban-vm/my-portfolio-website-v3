@@ -21,7 +21,7 @@ export async function createPlaceholder(src: string) {
     }
 
     const buffer = await sharp(input)
-      .resize({ fit: 'contain', height: 10, width: 10 })
+      .resize({ fit: 'contain', height: 9, width: 16 })
       .blur()
       .toFormat('webp')
       .toBuffer()
