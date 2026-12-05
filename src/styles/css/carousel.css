@@ -1,0 +1,35 @@
+#carousel {
+  scroll-marker-group: after;
+
+  &::scroll-marker-group {
+    @apply my-1.5 flex h-10 snap-x snap-mandatory scrollbar-none items-center justify-center gap-1.5 overflow-auto
+      overscroll-x-contain px-1.5;
+  }
+
+  & > li {
+    &::scroll-marker {
+      @apply aspect-square h-[70%] snap-center rounded-full bg-background-content ring-1 ring-foreground/30
+        content-["_"];
+    }
+
+    &::scroll-marker:target-current {
+      @apply bg-sky-700 ring-current/50 dark:bg-sky-500;
+    }
+  }
+
+  &::scroll-button(*) {
+    @apply my-1.5 flex aspect-square w-10 items-center justify-center rounded-full border-none bg-background text-lg
+      text-sky-600 ring-1 ring-foreground/30 transition-transform enabled:cursor-pointer
+      enabled:hover:bg-background-content enabled:active:scale-[99%] disabled:opacity-60 dark:text-sky-400;
+  }
+
+  &::scroll-button(left) {
+    content: '◄';
+    @apply float-left ml-1.5;
+  }
+
+  &::scroll-button(right) {
+    content: '►';
+    @apply float-right mr-1.5;
+  }
+}
