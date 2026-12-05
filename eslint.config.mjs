@@ -39,6 +39,7 @@ const eslintConfig = defineConfig([
       /** @type {import('eslint-plugin-tailwindcss').PluginSettings} */
       tailwindcss: {
         cssConfigPath: 'src/styles/css/globals.css',
+        functions: ['cn'],
       },
     },
   },
