@@ -2,18 +2,21 @@
 
 import type { Project } from '@/types/projects'
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { use, useEffect, useRef } from 'react'
+import { use, useEffect, useRef, useState } from 'react'
 import { browser, createPortal } from 'react-dom'
 import { IoArrowBackSharp, IoCloseSharp } from 'react-icons/io5'
 import tw from 'tailwind-styled-components'
 import { MODAL_ROOT_ID } from '@/lib/constants'
+import { cn } from '@/lib/utils'
 
 export function ProjectModal({ project }: { project: Project }) {
   use(browser())
 
   const router = useRouter()
   const t = useTranslations('project_modal')
+  const [isLoading, setLoading] = useState(true)
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -27,8 +30,28 @@ export function ProjectModal({ project }: { project: Project }) {
       <Content>
         <Details>
           <Title>{project.title}</Title>
-          <hr className='mb-1.5 border-t border-foreground/15' />
+          <Divider />
           <p className='text-sm leading-tight'>{project.description}</p>
+          <CarouselContainer>
+            <Carousel id='carousel'>
+              {project.screenshots.map((screenshot, index) => {
+                return (
+                  <CarouselItem key={index}>
+                    <Image
+                      alt={project.title}
+                      className={cn(
+                        'object-cover object-center contrast-125 transition-[filter] duration-300 ease-in',
+                        isLoading ? 'blur-sm' : 'blur-none'
+                      )}
+                      fill
+                      onLoad={() => setLoading(false)}
+                      src={screenshot}
+                    />
+                  </CarouselItem>
+                )
+              })}
+            </Carousel>
+          </CarouselContainer>
         </Details>
         <Form method='dialog'>
           <Button title={t('close_button')} type='submit'>
@@ -77,10 +100,6 @@ const Details = tw.div`
   py-1.5
   ring-1
   ring-foreground/10
-  **:duration-1000
-  **:fill-mode-forwards
-  **:fade-in
-  **:motion-safe:animate-in
 `
 
 const Title = tw.h2`
@@ -91,6 +110,12 @@ const Title = tw.h2`
   text-sky-600
   uppercase
   dark:text-sky-400
+`
+
+const Divider = tw.hr`
+  mb-1.5
+  border-t
+  border-foreground/15
 `
 
 const Form = tw.form`
@@ -111,4 +136,39 @@ const Button = tw.button`
   ring-foreground/10
   hover:bg-background-content
   [&_svg]:size-3/5
+`
+
+const CarouselContainer = tw.div`
+  mx-auto
+  max-w-4xl
+  overflow-hidden
+  rounded-lg
+  border
+  border-sky-600
+  bg-sky-600
+  dark:border-sky-400
+  dark:bg-sky-400
+`
+
+const Carousel = tw.ul`
+  flex
+  aspect-video
+  w-full
+  snap-x
+  snap-mandatory
+  scrollbar-thumb-sky-600!
+  scrollbar-track-sky-300
+  overflow-x-scroll
+  scroll-smooth
+  dark:scrollbar-thumb-sky-400!
+  dark:scrollbar-track-sky-100
+`
+
+const CarouselItem = tw.li`
+  relative
+  shrink-0
+  grow-0
+  basis-full
+  snap-center
+  snap-always
 `
