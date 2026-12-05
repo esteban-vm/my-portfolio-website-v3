@@ -16,7 +16,7 @@ const prettierConfig = {
   semi: false,
   singleQuote: true,
   tabWidth: 2,
-  tailwindFunctions: ['clsx', 'tw'],
+  tailwindFunctions: ['clsx', 'tw', 'cn'],
   tailwindStylesheet: 'src/styles/css/globals.css',
   trailingComma: 'es5',
 }
