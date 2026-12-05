@@ -81,7 +81,14 @@ export const getProjects = safeClient.action(
 
     return BASE_PROJECTS.map((project, index): Project => {
       const { description, title } = projectList[index]
-      return { ...project, description, slug: createSlug(title), title }
+      const slug = createSlug(title)
+
+      return {
+        ...project,
+        description,
+        slug,
+        title,
+      }
     })
   })
 )
