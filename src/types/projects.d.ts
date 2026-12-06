@@ -6,6 +6,7 @@ export interface BaseProject {
 
 export interface Project extends BaseProject {
   description: string
+  placeholders: string[]
   slug: string
   title: string
 }
