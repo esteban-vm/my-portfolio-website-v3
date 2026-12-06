@@ -31,7 +31,6 @@ export function ProjectModal({ project }: { project: Project }) {
         <Details>
           <Title>{project.title}</Title>
           <Divider />
-          <p className='text-sm leading-tight'>{project.description}</p>
           <CarouselContainer>
             <Carousel id='carousel'>
               {project.screenshots.map((screenshot, index) => {
@@ -45,6 +44,7 @@ export function ProjectModal({ project }: { project: Project }) {
                       )}
                       fill
                       onLoad={() => setLoading(false)}
+                      sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
                       src={screenshot}
                     />
                   </CarouselItem>
@@ -52,6 +52,7 @@ export function ProjectModal({ project }: { project: Project }) {
               })}
             </Carousel>
           </CarouselContainer>
+          <p className='text-sm leading-tight'>{project.description}</p>
         </Details>
         <Form method='dialog'>
           <Button title={t('close_button')} type='submit'>
