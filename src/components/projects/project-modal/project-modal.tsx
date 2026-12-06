@@ -4,19 +4,17 @@ import type { Project } from '@/types/projects'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { use, useEffect, useRef, useState } from 'react'
+import { use, useEffect, useRef } from 'react'
 import { browser, createPortal } from 'react-dom'
 import { IoArrowBackSharp, IoCloseSharp } from 'react-icons/io5'
 import tw from 'tailwind-styled-components'
 import { MODAL_ROOT_ID } from '@/lib/constants'
-import { cn } from '@/lib/utils'
 
 export function ProjectModal({ project }: { project: Project }) {
   use(browser())
 
   const router = useRouter()
   const t = useTranslations('project_modal')
-  const [isLoading, setLoading] = useState(true)
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -36,14 +34,10 @@ export function ProjectModal({ project }: { project: Project }) {
               {project.screenshots.map((screenshot, index) => {
                 return (
                   <CarouselItem key={index}>
-                    <Image
+                    <ItemImage
+                      $as={Image}
                       alt={project.title}
-                      className={cn(
-                        'object-cover object-center contrast-125 transition-[filter] duration-300 ease-in',
-                        isLoading ? 'blur-sm' : 'blur-none'
-                      )}
                       fill
-                      onLoad={() => setLoading(false)}
                       sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
                       src={screenshot}
                     />
@@ -166,4 +160,13 @@ const CarouselItem = tw.li`
   basis-full
   snap-center
   snap-always
+`
+
+const ItemImage = tw.img`
+  object-cover
+  object-center
+  contrast-125
+  transition-[filter]
+  duration-300
+  ease-in
 `
