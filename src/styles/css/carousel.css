@@ -8,7 +8,7 @@
 
   & > li {
     &::scroll-marker {
-      @apply aspect-square h-[50%] snap-center rounded-full bg-background ring-1 ring-foreground/30 content-[""];
+      @apply aspect-square h-[50%] snap-center rounded-full bg-background ring-2 ring-foreground/10 content-[""];
     }
 
     &::scroll-marker:target-current {
@@ -18,7 +18,7 @@
 
   &::scroll-button(*) {
     @apply aspect-square w-10 border-none transition-transform outline-none enabled:cursor-pointer
-      enabled:hover:opacity-80 enabled:active:scale-[55%] disabled:opacity-50;
+      enabled:hover:opacity-80 enabled:active:scale-50 disabled:opacity-50;
   }
 
   &::scroll-button(left) {
@@ -32,5 +32,5 @@
 
 @utility arw-block {
   clip-path: polygon(0 32%, 50% 32%, 50% 6%, 100% 50%, 50% 94%, 50% 68%, 0 68%);
-  @apply scale-60 bg-sky-600 dark:bg-sky-400;
+  @apply scale-55 bg-sky-600 dark:bg-sky-400;
 }
