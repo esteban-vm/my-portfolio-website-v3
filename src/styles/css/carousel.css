@@ -18,7 +18,7 @@
 
   &::scroll-button(*) {
     @apply aspect-square w-10 border-none transition-transform outline-none enabled:cursor-pointer
-      enabled:hover:opacity-80 enabled:active:scale-[88%] disabled:opacity-50;
+      enabled:hover:opacity-80 enabled:active:scale-[55%] disabled:opacity-50;
   }
 
   &::scroll-button(left) {
