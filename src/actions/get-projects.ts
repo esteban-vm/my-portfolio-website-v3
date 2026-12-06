@@ -5,7 +5,7 @@ import { getTranslations } from 'next-intl/server'
 import { cache } from 'react'
 import { BASE_PROJECTS } from '@/lib/constants'
 import { safeClient } from '@/lib/safe-action'
-import { createSlug } from '@/lib/utils'
+import { createPlaceholder, createSlug } from '@/lib/utils'
 
 export const getProjects = safeClient.action(
   cache(async () => {
@@ -79,16 +79,25 @@ export const getProjects = safeClient.action(
       },
     ]
 
-    return BASE_PROJECTS.map((project, index): Project => {
-      const { description, title } = projectList[index]
-      const slug = createSlug(title)
+    return await Promise.all(
+      BASE_PROJECTS.map(async (project, index): Promise<Project> => {
+        const { description, title } = projectList[index]
+        const slug = createSlug(title)
+        const placeholders: string[] = []
 
-      return {
-        ...project,
-        description,
-        slug,
-        title,
-      }
-    })
+        for (const screenshot of project.screenshots) {
+          const placeholder = await createPlaceholder(screenshot)
+          placeholders.push(placeholder)
+        }
+
+        return {
+          ...project,
+          description,
+          placeholders,
+          slug,
+          title,
+        }
+      })
+    )
   })
 )
