@@ -2,7 +2,7 @@
   scroll-marker-group: after;
 
   &::scroll-marker-group {
-    @apply flex h-10 snap-x snap-mandatory scrollbar-none items-center justify-center gap-1.5 overflow-auto
+    @apply flex h-12 snap-x snap-mandatory scrollbar-none items-center justify-center gap-1.5 overflow-auto
       overscroll-x-contain px-1.5;
   }
 
