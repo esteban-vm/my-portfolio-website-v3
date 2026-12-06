@@ -103,7 +103,7 @@ const Details = tw.div`
 `
 
 const Title = tw.h2`
-  truncate
+  line-clamp-2
   font-wellfleet
   text-xl
   font-semibold
