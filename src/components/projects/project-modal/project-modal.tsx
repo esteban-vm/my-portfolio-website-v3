@@ -168,7 +168,4 @@ const ItemImage = tw.img`
   object-cover
   object-center
   contrast-125
-  transition-[filter]
-  duration-300
-  ease-in
 `
