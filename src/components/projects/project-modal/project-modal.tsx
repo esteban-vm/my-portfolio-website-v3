@@ -37,7 +37,9 @@ export function ProjectModal({ project }: { project: Project }) {
                     <ItemImage
                       $as={Image}
                       alt={project.title}
+                      blurDataURL={project.placeholders[index]}
                       fill
+                      placeholder='blur'
                       sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
                       src={screenshot}
                     />
