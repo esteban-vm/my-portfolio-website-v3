@@ -143,11 +143,9 @@ const CarouselContainer = tw.div`
   max-w-4xl
   overflow-hidden
   rounded-lg
-  border
-  border-sky-600
-  bg-sky-600
-  dark:border-sky-400
-  dark:bg-sky-400
+  border-2
+  border-foreground/10
+  bg-background-content
 `
 
 const Carousel = tw.ul`
@@ -156,12 +154,8 @@ const Carousel = tw.ul`
   w-full
   snap-x
   snap-mandatory
-  scrollbar-thumb-sky-600!
-  scrollbar-track-sky-300
   overflow-x-scroll
   scroll-smooth
-  dark:scrollbar-thumb-sky-400!
-  dark:scrollbar-track-sky-100
 `
 
 const CarouselItem = tw.li`
