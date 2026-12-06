@@ -34,6 +34,7 @@ const eslintConfig = defineConfig([
           type: 'natural',
         },
       ],
+      'perfectionist/sort-jsx-props': ['warn'],
     },
     settings: {
       /** @type {import('eslint-plugin-tailwindcss').PluginSettings} */
