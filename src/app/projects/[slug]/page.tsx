@@ -1,14 +1,13 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { getProjects } from '@/actions'
+import { getProjectBySlug } from '@/actions'
 
 export type ProjectPageProps = PageProps<'/projects/[slug]'>
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params
-  const { data: projects } = await getProjects()
-  const project = projects?.find((p) => p.slug === slug)
+  const { data: project } = await getProjectBySlug({ slug })
 
   if (!project) {
     const t = await getTranslations('my_projects')
@@ -25,9 +24,8 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params
-  const { data: projects } = await getProjects()
+  const { data: project } = await getProjectBySlug({ slug })
 
-  const project = projects?.find((p) => p.slug === slug)
   if (!project) notFound()
 
   return (
