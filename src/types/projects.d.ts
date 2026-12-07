@@ -4,9 +4,12 @@ export interface BaseProject {
   screenshots: string[]
 }
 
-export interface Project extends BaseProject {
-  description: string
+export interface Project extends BaseProject, ProjectLink {
   placeholders: string[]
+}
+
+export interface ProjectLink {
+  description: string
   slug: string
   title: string
 }
