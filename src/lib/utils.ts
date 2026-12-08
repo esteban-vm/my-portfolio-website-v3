@@ -19,15 +19,11 @@ export async function createPlaceholder(src: string) {
       input = path.join(process.cwd(), 'public', src)
     }
 
-    const buffer = await sharp(input)
-      .resize({ fit: 'contain', height: 9, width: 16 })
-      .blur()
-      .toFormat('webp')
-      .toBuffer()
+    const buffer = await sharp(input).resize({ fit: 'contain', height: 8, width: 6 }).blur().toFormat('webp').toBuffer()
 
     return `data:image/webp;base64,${buffer.toString('base64')}`
   } catch {
-    return 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+    return 'data:image/webp;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
   }
 }
 
