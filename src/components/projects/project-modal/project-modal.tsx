@@ -94,7 +94,7 @@ const Details = tw.div`
   rounded-xl
   bg-background
   px-3
-  py-1.5
+  py-2
   ring-1
   ring-foreground/10
 `
@@ -110,7 +110,7 @@ const Title = tw.h2`
 `
 
 const Divider = tw.hr`
-  mb-1.5
+  mb-2
   border-t
   border-foreground/15
 `
@@ -137,6 +137,7 @@ const Button = tw.button`
 
 const CarouselContainer = tw.div`
   mx-auto
+  mb-2
   max-w-4xl
   overflow-hidden
   rounded-lg
