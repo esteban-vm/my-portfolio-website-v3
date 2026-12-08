@@ -147,7 +147,7 @@ const CarouselContainer = tw.div`
 
 const Carousel = tw.ul`
   flex
-  aspect-video
+  aspect-4/3
   w-full
   snap-x
   snap-mandatory
