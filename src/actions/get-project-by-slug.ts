@@ -35,22 +35,21 @@ export const getProjectBySlug = safeClient.inputSchema(z.object({ slug: z.string
     })
 
     const projectIndex = projectLinks.findIndex((p) => p.slug === parsedInput.slug)
+    if (projectIndex === -1) return
 
-    if (projectIndex !== -1) {
-      const baseProject = BASE_PROJECTS[projectIndex]
-      const projectLink = projectLinks[projectIndex]
-      const placeholders: string[] = []
+    const baseProject = BASE_PROJECTS[projectIndex]
+    const projectLink = projectLinks[projectIndex]
+    const placeholders: string[] = []
 
-      for (const screenshot of baseProject.screenshots) {
-        const placeholder = await createPlaceholder(screenshot)
-        placeholders.push(placeholder)
-      }
+    for (const screenshot of baseProject.screenshots) {
+      const placeholder = await createPlaceholder(screenshot)
+      placeholders.push(placeholder)
+    }
 
-      return {
-        ...baseProject,
-        ...projectLink,
-        placeholders,
-      }
+    return {
+      ...baseProject,
+      ...projectLink,
+      placeholders,
     }
   })
 )
