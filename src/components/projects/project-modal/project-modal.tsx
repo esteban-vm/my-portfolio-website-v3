@@ -138,7 +138,7 @@ const Button = tw.button`
 const CarouselContainer = tw.div`
   mx-auto
   mb-2
-  max-w-4xl
+  max-w-3xl
   overflow-hidden
   rounded-lg
   border-2
