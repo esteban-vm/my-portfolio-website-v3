@@ -30,6 +30,7 @@ const Wrapper = tw.div`
   px-3
   py-1
   hover:bg-background-content
+  active:bg-background-content
 `
 
 const Title = tw.span`
