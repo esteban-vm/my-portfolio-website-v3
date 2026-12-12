@@ -87,7 +87,10 @@ const Container = tw.div`
 `
 
 const Content = tw.div`
+  flex
   grow
+  flex-col
+  gap-2
   overflow-y-auto
   rounded-xl
   bg-background
@@ -97,8 +100,8 @@ const Content = tw.div`
 `
 
 const Title = tw.h2`
-  mb-2
   line-clamp-2
+  shrink-0
   border-b
   border-foreground/30
   font-wellfleet
@@ -110,7 +113,6 @@ const Title = tw.h2`
 `
 
 const Middle = tw.div`
-  mb-2
   flex
   gap-2
   not-md:flex-col
@@ -118,20 +120,21 @@ const Middle = tw.div`
 
 const Description = tw.p`
   rounded-lg
-  bg-background-content
-  p-2
   text-sm
   leading-tight
   text-foreground/80
-  ring-1
   ring-foreground/30
+  md:bg-background-content
+  md:p-2
+  md:ring-1
 `
 
 const Bottom = tw.div`
   flex
-  items-center
+  items-end
   justify-center
   gap-2
+  not-md:grow
 `
 
 const Anchor = tw.a`
