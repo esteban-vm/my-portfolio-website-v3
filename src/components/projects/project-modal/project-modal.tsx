@@ -28,29 +28,29 @@ export function ProjectModal({ project }: { project: Project }) {
 
   return createPortal(
     <Dialog onClose={router.back} ref={dialogRef}>
-      <Content>
-        <Details>
+      <Container>
+        <Content>
           <Title>{title}</Title>
-          <div className='mb-2 flex gap-2 not-lg:flex-col'>
+          <Middle>
             <ProjectCarousel title={title} {...rest} />
             <Description>{description}</Description>
-          </div>
-          <div className='flex items-center justify-center gap-2'>
+          </Middle>
+          <Bottom>
             <Anchor href={demo} rel='noopener' target='_blank'>
               <CgWebsite />
             </Anchor>
             <Anchor href={repo} rel='noopener' target='_blank'>
               <CgCodeSlash />
             </Anchor>
-          </div>
-        </Details>
+          </Bottom>
+        </Content>
         <Form method='dialog'>
           <Button title={t('close_button')} type='submit'>
             <IoCloseSharp className='not-lg:hidden' />
             <IoArrowBackSharp className='lg:hidden' />
           </Button>
         </Form>
-      </Content>
+      </Container>
     </Dialog>,
     document.getElementById(MODAL_ROOT_ID)!
   )
@@ -77,7 +77,7 @@ const Dialog = tw.dialog`
   open:motion-safe:animate-in
 `
 
-const Content = tw.div`
+const Container = tw.div`
   flex
   size-full
   flex-col
@@ -86,7 +86,7 @@ const Content = tw.div`
   lg:flex-col-reverse
 `
 
-const Details = tw.div`
+const Content = tw.div`
   grow
   overflow-y-auto
   rounded-xl
@@ -109,6 +109,13 @@ const Title = tw.h2`
   dark:text-sky-400
 `
 
+const Middle = tw.div`
+  mb-2
+  flex
+  gap-2
+  not-lg:flex-col
+`
+
 const Description = tw.p`
   grow
   rounded-lg
@@ -119,6 +126,28 @@ const Description = tw.p`
   text-foreground/80
   ring-1
   ring-foreground/30
+`
+
+const Bottom = tw.div`
+  flex
+  items-center
+  justify-center
+  gap-2
+`
+
+const Anchor = tw.a`
+  flex
+  size-12
+  items-center
+  justify-center
+  rounded-lg
+  bg-background-content
+  text-sky-600
+  ring-1
+  ring-foreground/30
+  hover:bg-background
+  dark:text-sky-400
+  [&_svg]:size-3/4
 `
 
 const Form = tw.form`
@@ -139,21 +168,4 @@ const Button = tw.button`
   ring-foreground/10
   hover:bg-background-content
   [&_svg]:size-3/5
-`
-
-const Anchor = tw.a`
-  flex
-  aspect-square
-  w-20
-  items-center
-  justify-center
-  rounded-xl
-  bg-background-content
-  font-wellfleet
-  text-sky-600
-  ring-1
-  ring-foreground/30
-  hover:bg-background
-  dark:text-sky-400
-  [&_svg]:size-3/4
 `
