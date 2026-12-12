@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { use, useEffect, useRef } from 'react'
 import { browser, createPortal } from 'react-dom'
+import { CgCodeSlash, CgWebsite } from 'react-icons/cg'
 import { IoArrowBackSharp, IoCloseSharp } from 'react-icons/io5'
 import tw from 'tailwind-styled-components'
 import { MODAL_ROOT_ID } from '@/lib/constants'
@@ -29,26 +30,36 @@ export function ProjectModal({ project }: { project: Project }) {
         <Details>
           <Title>{project.title}</Title>
           <Divider />
-          <CarouselContainer>
-            <Carousel id='carousel'>
-              {project.screenshots.map((screenshot, index) => {
-                return (
-                  <CarouselItem key={index}>
-                    <ItemImage
-                      $as={Image}
-                      alt={project.title}
-                      blurDataURL={project.placeholders[index]}
-                      fill
-                      placeholder='blur'
-                      sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
-                      src={screenshot}
-                    />
-                  </CarouselItem>
-                )
-              })}
-            </Carousel>
-          </CarouselContainer>
-          <p className='text-sm leading-tight'>{project.description}</p>
+          <div className='mb-2 flex gap-2 not-lg:flex-col'>
+            <CarouselContainer>
+              <Carousel id='carousel'>
+                {project.screenshots.map((screenshot, index) => {
+                  return (
+                    <CarouselItem key={index}>
+                      <ItemImage
+                        $as={Image}
+                        alt={project.title}
+                        blurDataURL={project.placeholders[index]}
+                        fill
+                        placeholder='blur'
+                        sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
+                        src={screenshot}
+                      />
+                    </CarouselItem>
+                  )
+                })}
+              </Carousel>
+            </CarouselContainer>
+            <Description>{project.description}</Description>
+          </div>
+          <div className='flex items-center justify-center gap-2'>
+            <Anchor href={project.demo} rel='noopener' target='_blank'>
+              <CgWebsite />
+            </Anchor>
+            <Anchor href={project.repo} rel='noopener' target='_blank'>
+              <CgCodeSlash />
+            </Anchor>
+          </div>
         </Details>
         <Form method='dialog'>
           <Button title={t('close_button')} type='submit'>
@@ -75,8 +86,12 @@ const Dialog = tw.dialog`
   border-foreground/10
   bg-background-content
   p-2
-  backdrop:bg-background-content/30
-  backdrop:backdrop-blur-xs
+  duration-700
+  ease-out
+  fade-in
+  open:backdrop:bg-background-content/30
+  open:backdrop:backdrop-blur-xs
+  open:motion-safe:animate-in
 `
 
 const Content = tw.div`
@@ -93,8 +108,7 @@ const Details = tw.div`
   overflow-y-auto
   rounded-xl
   bg-background
-  px-3
-  py-2
+  p-2
   ring-1
   ring-foreground/10
 `
@@ -102,7 +116,7 @@ const Details = tw.div`
 const Title = tw.h2`
   line-clamp-2
   font-wellfleet
-  text-xl
+  text-2xl
   font-semibold
   text-sky-600
   uppercase
@@ -112,7 +126,19 @@ const Title = tw.h2`
 const Divider = tw.hr`
   mb-2
   border-t
-  border-foreground/15
+  border-foreground/30
+`
+
+const Description = tw.p`
+  grow
+  rounded-lg
+  bg-background-content
+  p-2
+  text-sm
+  leading-tight
+  text-foreground/80
+  ring-1
+  ring-foreground/30
 `
 
 const Form = tw.form`
@@ -136,14 +162,14 @@ const Button = tw.button`
 `
 
 const CarouselContainer = tw.div`
-  mx-auto
-  mb-2
+  w-full
   max-w-3xl
+  shrink-0
   overflow-hidden
   rounded-lg
-  border-2
-  border-foreground/10
   bg-background-content
+  ring-1
+  ring-foreground/30
 `
 
 const Carousel = tw.ul`
@@ -163,6 +189,23 @@ const CarouselItem = tw.li`
   basis-full
   snap-center
   snap-always
+`
+
+const Anchor = tw.a`
+  flex
+  aspect-square
+  w-20
+  items-center
+  justify-center
+  rounded-xl
+  bg-background-content
+  font-wellfleet
+  text-sky-600
+  ring-1
+  ring-foreground/30
+  hover:bg-background
+  dark:text-sky-400
+  [&_svg]:size-3/4
 `
 
 const ItemImage = tw.img`
