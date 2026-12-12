@@ -67,3 +67,8 @@ button,
     background-position: 40px 40px;
   }
 }
+
+#description::first-letter {
+  initial-letter: 2;
+  @apply pr-1 font-wellfleet;
+}

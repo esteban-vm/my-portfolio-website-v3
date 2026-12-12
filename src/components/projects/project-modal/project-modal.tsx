@@ -33,7 +33,7 @@ export function ProjectModal({ project }: { project: Project }) {
           <Title>{title}</Title>
           <Middle>
             <ProjectCarousel title={title} {...rest} />
-            <Description>{description}</Description>
+            <Description id='description'>{description}</Description>
           </Middle>
           <Bottom>
             <Anchor href={demo} rel='noopener' target='_blank' title={t('demo_link')}>
@@ -121,6 +121,7 @@ const Middle = tw.div`
 
 const Description = tw.p`
   rounded-lg
+  text-justify
   text-sm
   leading-tight
   text-foreground/80
