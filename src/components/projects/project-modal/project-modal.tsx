@@ -113,11 +113,10 @@ const Middle = tw.div`
   mb-2
   flex
   gap-2
-  not-lg:flex-col
+  not-md:flex-col
 `
 
 const Description = tw.p`
-  grow
   rounded-lg
   bg-background-content
   p-2

@@ -30,13 +30,15 @@ export function ProjectCarousel({ placeholders, screenshots, title }: ProjectCar
 
 const Wrapper = tw.div`
   w-full
-  max-w-3xl
+  max-w-full
   shrink-0
   overflow-hidden
   rounded-lg
   bg-background-content
   ring-1
   ring-foreground/30
+  md:max-w-lg
+  lg:max-w-2xl
 `
 
 const Carousel = tw.ul`
