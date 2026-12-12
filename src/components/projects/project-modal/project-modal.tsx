@@ -36,10 +36,10 @@ export function ProjectModal({ project }: { project: Project }) {
             <Description>{description}</Description>
           </Middle>
           <Bottom>
-            <Anchor href={demo} rel='noopener' target='_blank'>
+            <Anchor href={demo} rel='noopener' target='_blank' title={t('demo_link')}>
               <CgWebsite />
             </Anchor>
-            <Anchor href={repo} rel='noopener' target='_blank'>
+            <Anchor href={repo} rel='noopener' target='_blank' title={t('repo_link')}>
               <CgCodeSlash />
             </Anchor>
           </Bottom>
