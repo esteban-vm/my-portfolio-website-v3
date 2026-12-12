@@ -29,7 +29,6 @@ export function ProjectModal({ project }: { project: Project }) {
       <Content>
         <Details>
           <Title>{project.title}</Title>
-          <Divider />
           <div className='mb-2 flex gap-2 not-lg:flex-col'>
             <CarouselContainer>
               <Carousel id='carousel'>
@@ -114,19 +113,16 @@ const Details = tw.div`
 `
 
 const Title = tw.h2`
+  mb-2
   line-clamp-2
+  border-b
+  border-foreground/30
   font-wellfleet
   text-2xl
   font-semibold
   text-sky-600
   uppercase
   dark:text-sky-400
-`
-
-const Divider = tw.hr`
-  mb-2
-  border-t
-  border-foreground/30
 `
 
 const Description = tw.p`
