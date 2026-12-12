@@ -8,7 +8,7 @@
 
   & > li {
     &::scroll-marker {
-      @apply aspect-square h-[50%] snap-center rounded-full bg-background ring-2 ring-foreground/10 content-[""];
+      @apply aspect-square h-[50%] snap-center rounded-full bg-background ring-1 ring-foreground/30 content-[""];
     }
 
     &::scroll-marker:target-current {
