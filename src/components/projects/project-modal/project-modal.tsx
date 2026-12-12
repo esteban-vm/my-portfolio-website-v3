@@ -2,7 +2,6 @@
 
 import type { Project } from '@/types/projects'
 import { useTranslations } from 'next-intl'
-import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { use, useEffect, useRef } from 'react'
 import { browser, createPortal } from 'react-dom'
@@ -10,6 +9,7 @@ import { CgCodeSlash, CgWebsite } from 'react-icons/cg'
 import { IoArrowBackSharp, IoCloseSharp } from 'react-icons/io5'
 import tw from 'tailwind-styled-components'
 import { MODAL_ROOT_ID } from '@/lib/constants'
+import { ProjectCarousel } from './project-carousel'
 
 export function ProjectModal({ project }: { project: Project }) {
   use(browser())
@@ -24,38 +24,22 @@ export function ProjectModal({ project }: { project: Project }) {
     if (!dialog.open) dialog.showModal()
   }, [])
 
+  const { demo, description, repo, title, ...rest } = project
+
   return createPortal(
     <Dialog onClose={router.back} ref={dialogRef}>
       <Content>
         <Details>
-          <Title>{project.title}</Title>
+          <Title>{title}</Title>
           <div className='mb-2 flex gap-2 not-lg:flex-col'>
-            <CarouselContainer>
-              <Carousel id='carousel'>
-                {project.screenshots.map((screenshot, index) => {
-                  return (
-                    <CarouselItem key={index}>
-                      <ItemImage
-                        $as={Image}
-                        alt={project.title}
-                        blurDataURL={project.placeholders[index]}
-                        fill
-                        placeholder='blur'
-                        sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
-                        src={screenshot}
-                      />
-                    </CarouselItem>
-                  )
-                })}
-              </Carousel>
-            </CarouselContainer>
-            <Description>{project.description}</Description>
+            <ProjectCarousel title={title} {...rest} />
+            <Description>{description}</Description>
           </div>
           <div className='flex items-center justify-center gap-2'>
-            <Anchor href={project.demo} rel='noopener' target='_blank'>
+            <Anchor href={demo} rel='noopener' target='_blank'>
               <CgWebsite />
             </Anchor>
-            <Anchor href={project.repo} rel='noopener' target='_blank'>
+            <Anchor href={repo} rel='noopener' target='_blank'>
               <CgCodeSlash />
             </Anchor>
           </div>
@@ -157,36 +141,6 @@ const Button = tw.button`
   [&_svg]:size-3/5
 `
 
-const CarouselContainer = tw.div`
-  w-full
-  max-w-3xl
-  shrink-0
-  overflow-hidden
-  rounded-lg
-  bg-background-content
-  ring-1
-  ring-foreground/30
-`
-
-const Carousel = tw.ul`
-  flex
-  aspect-4/3
-  w-full
-  snap-x
-  snap-mandatory
-  overflow-x-scroll
-  scroll-smooth
-`
-
-const CarouselItem = tw.li`
-  relative
-  shrink-0
-  grow-0
-  basis-full
-  snap-center
-  snap-always
-`
-
 const Anchor = tw.a`
   flex
   aspect-square
@@ -202,10 +156,4 @@ const Anchor = tw.a`
   hover:bg-background
   dark:text-sky-400
   [&_svg]:size-3/4
-`
-
-const ItemImage = tw.img`
-  object-cover
-  object-center
-  contrast-125
 `
