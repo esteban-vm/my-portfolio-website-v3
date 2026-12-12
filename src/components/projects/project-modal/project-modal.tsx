@@ -121,7 +121,6 @@ const Middle = tw.div`
 
 const Description = tw.p`
   rounded-lg
-  text-justify
   text-sm
   leading-tight
   text-foreground/80

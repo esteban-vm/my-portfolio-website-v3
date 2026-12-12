@@ -68,7 +68,12 @@ button,
   }
 }
 
-#description::first-letter {
-  initial-letter: 2;
-  @apply pr-1 font-wellfleet;
+#description {
+  @apply text-justify;
+  text-justify: inter-word;
+
+  &::first-letter {
+    initial-letter: 2;
+    @apply pr-1 font-wellfleet;
+  }
 }
