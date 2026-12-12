@@ -5,8 +5,8 @@ import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { use, useEffect, useRef } from 'react'
 import { browser, createPortal } from 'react-dom'
-import { CgCodeSlash, CgWebsite } from 'react-icons/cg'
 import { IoArrowBackSharp, IoCloseSharp } from 'react-icons/io5'
+import { LuCodeXml, LuExternalLink } from 'react-icons/lu'
 import tw from 'tailwind-styled-components'
 import { MODAL_ROOT_ID } from '@/lib/constants'
 import { ProjectCarousel } from './project-carousel'
@@ -37,10 +37,10 @@ export function ProjectModal({ project }: { project: Project }) {
           </Middle>
           <Bottom>
             <Anchor href={demo} rel='noopener' target='_blank' title={t('demo_link')}>
-              <CgWebsite />
+              <LuExternalLink />
             </Anchor>
             <Anchor href={repo} rel='noopener' target='_blank' title={t('repo_link')}>
-              <CgCodeSlash />
+              <LuCodeXml />
             </Anchor>
           </Bottom>
         </Content>
@@ -95,6 +95,7 @@ const Content = tw.div`
   rounded-xl
   bg-background
   p-2
+  pt-1
   ring-1
   ring-foreground/10
 `
