@@ -9,7 +9,7 @@ export function ProjectLink({ description, slug, title }: ProjectLinkProps) {
       <Wrapper>
         <div className='h-full grow'>
           <Title style={{ counterIncrement: 'section' }}>{title}</Title>
-          <Description>{description}</Description>
+          <Description style={{ textJustify: 'inter-word' }}>{description}</Description>
         </div>
         <Icon $as={BsArrowsFullscreen} />
       </Wrapper>
@@ -50,7 +50,6 @@ const Description = tw.p`
   leading-4
   text-pretty
   text-foreground/80
-  md:text-left
 `
 
 const Icon = tw.svg`
