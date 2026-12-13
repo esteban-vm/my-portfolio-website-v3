@@ -36,19 +36,19 @@ export function ProjectModal({ project }: { project: Project }) {
             <Description id='description'>{description}</Description>
           </Middle>
           <Bottom>
-            <Anchor href={demo} rel='noopener' target='_blank' title={t('demo_link')}>
+            <LinkButton $as='a' href={demo} rel='noopener' target='_blank' title={t('demo_link')}>
               <LuExternalLink />
-            </Anchor>
-            <Anchor href={repo} rel='noopener' target='_blank' title={t('repo_link')}>
+            </LinkButton>
+            <LinkButton $as='a' href={repo} rel='noopener' target='_blank' title={t('repo_link')}>
               <LuCodeXml />
-            </Anchor>
+            </LinkButton>
           </Bottom>
         </Content>
         <Form method='dialog'>
-          <Button title={t('close_button')} type='submit'>
+          <CloseButton title={t('close_button')} type='submit'>
             <IoCloseSharp className='not-lg:hidden' />
             <IoArrowBackSharp className='lg:hidden' />
-          </Button>
+          </CloseButton>
         </Form>
       </Container>
     </Dialog>,
@@ -138,36 +138,33 @@ const Bottom = tw.div`
   not-md:grow
 `
 
-const Anchor = tw.a`
-  flex
-  size-12
-  items-center
-  justify-center
-  rounded-lg
-  bg-background-content
-  text-sky-600
-  ring-1
-  ring-foreground/30
-  hover:bg-background
-  dark:text-sky-400
-  [&_svg]:size-3/4
-`
-
 const Form = tw.form`
   shrink-0
   self-center
   lg:self-end
 `
 
-const Button = tw.button`
+const BaseButton = tw.button`
   flex
   size-12
-  cursor-pointer
   items-center
   justify-center
   rounded-lg
-  bg-background
   ring-1
+`
+
+const LinkButton = tw(BaseButton)`
+  bg-background-content
+  text-sky-600
+  ring-foreground/30
+  hover:bg-background
+  dark:text-sky-400
+  [&_svg]:size-3/4
+`
+
+const CloseButton = tw(BaseButton)`
+  cursor-pointer
+  bg-background
   ring-foreground/10
   hover:bg-background-content
   [&_svg]:size-3/5
