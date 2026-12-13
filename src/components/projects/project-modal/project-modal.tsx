@@ -106,10 +106,11 @@ const Title = tw.h2`
   border-b
   border-foreground/30
   font-wellfleet
-  text-2xl
+  text-xl
   font-semibold
   text-sky-600
   uppercase
+  md:text-2xl
   dark:text-sky-400
 `
 
