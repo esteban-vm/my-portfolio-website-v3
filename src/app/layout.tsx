@@ -85,6 +85,7 @@ const Background = tw.div`
   overflow-auto
   bg-background
   text-foreground
+  has-open:paused
   motion-safe:animate-grid-move
 `
 
