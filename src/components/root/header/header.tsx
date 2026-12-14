@@ -2,15 +2,16 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import { AiOutlineLoading3Quarters } from 'react-icons/ai'
 import tw from 'tailwind-styled-components'
+import { SquareLink } from '@/styles/styled'
 import { LanguageButton } from './language-button'
 import { ThemeButton } from './theme-button'
 
 export function Header() {
   return (
     <Wrapper>
-      <Anchor $as={Link} href='/'>
-        <span className='align-top text-3xl'>E</span>
-      </Anchor>
+      <HomeLink $as={Link} href='/'>
+        <Logo>E</Logo>
+      </HomeLink>
       <div className='flex gap-1.5'>
         <LanguageButton />
         <Suspense
@@ -43,17 +44,9 @@ const Wrapper = tw.header`
   backdrop-blur-xs
 `
 
-const Anchor = tw.a`
-  flex
-  aspect-square
-  w-12
-  items-center
-  justify-center
-  rounded-xl
+const HomeLink = tw(SquareLink)`
   bg-background
   font-wellfleet
-  ring-1
-  ring-foreground/30
   hover:bg-background-content
 `
 
@@ -67,4 +60,10 @@ const Loading = tw.div`
   bg-background
   ring-1
   ring-foreground/30
+`
+
+const Logo = tw.span`
+  align-top
+  text-3xl
+  text-foreground
 `
