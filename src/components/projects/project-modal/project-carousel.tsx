@@ -1,3 +1,5 @@
+'use client'
+
 import type { Project } from '@/types/projects'
 import Image from 'next/image'
 import tw from 'tailwind-styled-components'
