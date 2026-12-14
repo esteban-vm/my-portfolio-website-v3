@@ -9,6 +9,7 @@ import { IoArrowBackSharp, IoCloseSharp } from 'react-icons/io5'
 import { LuCodeXml, LuExternalLink } from 'react-icons/lu'
 import tw from 'tailwind-styled-components'
 import { MODAL_ROOT_ID } from '@/lib/constants'
+import { SquareLink } from '@/styles/styled'
 import { ProjectCarousel } from './project-carousel'
 
 export function ProjectModal({ project }: { project: Project }) {
@@ -36,16 +37,16 @@ export function ProjectModal({ project }: { project: Project }) {
             <Description id='description'>{description}</Description>
           </Middle>
           <Bottom>
-            <LinkButton $as='a' href={demo} rel='noopener' target='_blank' title={t('demo_link')}>
+            <SquareLink href={demo} rel='noopener' target='_blank' title={t('demo_link')}>
               <LuExternalLink />
-            </LinkButton>
-            <LinkButton $as='a' href={repo} rel='noopener' target='_blank' title={t('repo_link')}>
+            </SquareLink>
+            <SquareLink href={repo} rel='noopener' target='_blank' title={t('repo_link')}>
               <LuCodeXml />
-            </LinkButton>
+            </SquareLink>
           </Bottom>
         </Content>
         <Form method='dialog'>
-          <CloseButton title={t('close_button')} type='submit'>
+          <CloseButton $as='button' title={t('close_button')} type='submit'>
             <IoCloseSharp className='not-lg:hidden' />
             <IoArrowBackSharp className='lg:hidden' />
           </CloseButton>
@@ -145,28 +146,11 @@ const Form = tw.form`
   lg:self-end
 `
 
-const BaseButton = tw.button`
-  flex
-  size-12
-  items-center
-  justify-center
-  rounded-lg
-  ring-1
-`
-
-const LinkButton = tw(BaseButton)`
-  bg-background-content
-  text-sky-600
-  ring-foreground/30
-  hover:bg-background
-  dark:text-sky-400
-  [&_svg]:size-3/4
-`
-
-const CloseButton = tw(BaseButton)`
+const CloseButton = tw(SquareLink)`
   cursor-pointer
   bg-background
   ring-foreground/10
   hover:bg-background-content
   [&_svg]:size-3/5
+  [&_svg]:fill-foreground
 `
