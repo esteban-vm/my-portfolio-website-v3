@@ -16,7 +16,7 @@ export function ProjectModal({ project }: { project: Project }) {
   use(browser())
 
   const router = useRouter()
-  const t = useTranslations('project_modal')
+  const t = useTranslations('project')
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export function ProjectModal({ project }: { project: Project }) {
           </Bottom>
         </Content>
         <Form method='dialog'>
-          <CloseButton $as='button' title={t('close_button')} type='submit'>
+          <CloseButton $as='button' title={t('home_link')} type='submit'>
             <IoCloseSharp className='not-lg:hidden' />
             <IoArrowBackSharp className='lg:hidden' />
           </CloseButton>

@@ -33,7 +33,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   if (!project) notFound()
 
-  const t = await getTranslations('project_modal')
+  const t = await getTranslations('project')
   const { demo, description, repo, title, ...rest } = project
 
   return (
@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <Description id='description'>{description}</Description>
         </Middle>
         <Bottom>
-          <SquareLink $as={Link} href='/' title={t('close_button')}>
+          <SquareLink $as={Link} href='/' title={t('home_link')}>
             <LuHouse />
           </SquareLink>
           <SquareLink href={demo} rel='noopener' target='_blank' title={t('demo_link')}>

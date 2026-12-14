@@ -111,8 +111,8 @@
       }
     }
   },
-  "project_modal": {
-    "close_button": "Back to home",
+  "project": {
+    "home_link": "Back to home",
     "demo_link": "View project in production",
     "repo_link": "View repository"
   }
