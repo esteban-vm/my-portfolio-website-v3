@@ -47,8 +47,8 @@ export function ProjectModal({ project }: { project: Project }) {
         </Content>
         <Form method='dialog'>
           <CloseButton $as='button' title={t('home_link')} type='submit'>
-            <IoCloseSharp className='not-lg:hidden' />
-            <IoArrowBackSharp className='lg:hidden' />
+            <IoCloseSharp className='text-foreground not-lg:hidden' />
+            <IoArrowBackSharp className='text-foreground lg:hidden' />
           </CloseButton>
         </Form>
       </Container>
@@ -151,6 +151,4 @@ const CloseButton = tw(SquareLink)`
   bg-background
   ring-foreground/10
   hover:bg-background-content
-  [&_svg]:size-3/5
-  [&_svg]:fill-foreground
 `
