@@ -10,6 +10,7 @@ import { LuCodeXml, LuExternalLink } from 'react-icons/lu'
 import tw from 'tailwind-styled-components'
 import { MODAL_ROOT_ID } from '@/lib/constants'
 import { SquareLink } from '@/styles/styled'
+import * as $ from '@/styles/styled/projects'
 import { ProjectCarousel } from './project-carousel'
 
 export function ProjectModal({ project }: { project: Project }) {
@@ -30,21 +31,21 @@ export function ProjectModal({ project }: { project: Project }) {
   return createPortal(
     <Dialog onClose={router.back} ref={dialogRef}>
       <Container>
-        <Content>
-          <Title>{title}</Title>
-          <Middle>
+        <$.Content>
+          <$.Title>{title}</$.Title>
+          <$.Middle>
             <ProjectCarousel title={title} {...rest} />
-            <Description id='description'>{description}</Description>
-          </Middle>
-          <Bottom>
+            <$.Description id='description'>{description}</$.Description>
+          </$.Middle>
+          <$.Bottom>
             <SquareLink href={demo} rel='noopener' target='_blank' title={t('demo_link')}>
               <LuExternalLink />
             </SquareLink>
             <SquareLink href={repo} rel='noopener' target='_blank' title={t('repo_link')}>
               <LuCodeXml />
             </SquareLink>
-          </Bottom>
-        </Content>
+          </$.Bottom>
+        </$.Content>
         <Form method='dialog'>
           <CloseButton $as='button' title={t('home_link')} type='submit'>
             <IoCloseSharp className='text-foreground not-lg:hidden' />
@@ -85,59 +86,6 @@ const Container = tw.div`
   gap-2
   text-foreground
   lg:flex-col-reverse
-`
-
-const Content = tw.div`
-  flex
-  grow
-  flex-col
-  gap-2
-  overflow-y-auto
-  rounded-xl
-  bg-background
-  p-2
-  pt-1
-  ring-1
-  ring-foreground/10
-`
-
-const Title = tw.h2`
-  line-clamp-2
-  shrink-0
-  border-b
-  border-foreground/30
-  font-wellfleet
-  text-xl
-  font-semibold
-  text-sky-600
-  uppercase
-  md:text-2xl
-  dark:text-sky-400
-`
-
-const Middle = tw.div`
-  flex
-  gap-2
-  not-md:flex-col
-`
-
-const Description = tw.p`
-  rounded-lg
-  text-sm
-  leading-tight
-  text-foreground/80
-  ring-foreground/30
-  md:bg-background-content
-  md:p-2
-  md:ring-1
-`
-
-const Bottom = tw.div`
-  flex
-  items-end
-  justify-center
-  gap-2
-  not-md:grow
 `
 
 const Form = tw.form`
