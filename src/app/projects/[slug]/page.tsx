@@ -6,6 +6,7 @@ import { LuCodeXml, LuExternalLink, LuHouse } from 'react-icons/lu'
 import tw from 'tailwind-styled-components'
 import { getProjectBySlug } from '@/actions'
 import { ProjectCarousel } from '@/components/projects'
+import { SquareLink } from '@/styles/styled'
 
 export type ProjectPageProps = PageProps<'/projects/[slug]'>
 
@@ -44,15 +45,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <Description id='description'>{description}</Description>
         </Middle>
         <Bottom>
-          <StyledLink $as={Link} href='/' title={t('close_button')}>
+          <SquareLink $as={Link} href='/' title={t('close_button')}>
             <LuHouse />
-          </StyledLink>
-          <StyledLink href={demo} rel='noopener' target='_blank' title={t('demo_link')}>
+          </SquareLink>
+          <SquareLink href={demo} rel='noopener' target='_blank' title={t('demo_link')}>
             <LuExternalLink />
-          </StyledLink>
-          <StyledLink href={repo} rel='noopener' target='_blank' title={t('repo_link')}>
+          </SquareLink>
+          <SquareLink href={repo} rel='noopener' target='_blank' title={t('repo_link')}>
             <LuCodeXml />
-          </StyledLink>
+          </SquareLink>
         </Bottom>
       </Content>
     </div>
@@ -110,19 +111,4 @@ const Bottom = tw.div`
   justify-center
   gap-2
   not-md:grow
-`
-
-const StyledLink = tw.a`
-  flex
-  size-12
-  items-center
-  justify-center
-  rounded-lg
-  bg-background-content
-  text-sky-600
-  ring-1
-  ring-foreground/30
-  hover:bg-background
-  dark:text-sky-400
-  [&_svg]:size-3/4
 `
