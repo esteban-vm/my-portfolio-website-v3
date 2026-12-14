@@ -32,3 +32,18 @@ export const GridCard = tw.div`
   lg:py-5.5
   light:shadow-sm
 `
+
+export const SquareLink = tw.a`
+  flex
+  size-12
+  items-center
+  justify-center
+  rounded-lg
+  bg-background-content
+  text-sky-600
+  ring-1
+  ring-foreground/30
+  hover:bg-background
+  dark:text-sky-400
+  [&_svg]:size-3/4
+`
