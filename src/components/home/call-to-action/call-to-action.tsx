@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import { FaDownload } from 'react-icons/fa6'
 import tw from 'tailwind-styled-components'
-import { GridCard } from '@/styles/styled'
+import { GridCard } from '@/styles/styled/shared'
 
 export async function CallToAction() {
   const t = await getTranslations('call_to_action')

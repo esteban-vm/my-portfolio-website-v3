@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { IoLanguage } from 'react-icons/io5'
 import tw from 'tailwind-styled-components'
 import { changeLanguage } from '@/actions'
-import { CircleButton } from '@/styles/styled'
+import { CircleButton } from '@/styles/styled/shared'
 import { IconSpain } from './icon-spain'
 import { IconUK } from './icon-uk'
 

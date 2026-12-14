@@ -1,5 +1,5 @@
 import * as Home from '@/components/home'
-import { GridCard } from '@/styles/styled'
+import { GridCard } from '@/styles/styled/shared'
 
 export default function HomePage() {
   return (

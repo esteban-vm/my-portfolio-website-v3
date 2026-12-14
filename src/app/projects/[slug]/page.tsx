@@ -5,8 +5,8 @@ import { notFound } from 'next/navigation'
 import { LuCodeXml, LuExternalLink, LuHouse } from 'react-icons/lu'
 import { getProjectBySlug } from '@/actions'
 import { ProjectCarousel } from '@/components/projects'
-import { SquareLink } from '@/styles/styled'
 import * as $ from '@/styles/styled/projects'
+import { SquareLink } from '@/styles/styled/shared'
 
 export type ProjectPageProps = PageProps<'/projects/[slug]'>
 

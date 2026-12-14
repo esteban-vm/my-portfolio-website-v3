@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import { AiOutlineLoading3Quarters } from 'react-icons/ai'
 import tw from 'tailwind-styled-components'
-import { SquareLink } from '@/styles/styled'
+import { SquareLink } from '@/styles/styled/shared'
 import { LanguageButton } from './language-button'
 import { ThemeButton } from './theme-button'
 

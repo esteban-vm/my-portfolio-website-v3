@@ -9,8 +9,8 @@ import { IoArrowBackSharp, IoCloseSharp } from 'react-icons/io5'
 import { LuCodeXml, LuExternalLink } from 'react-icons/lu'
 import tw from 'tailwind-styled-components'
 import { MODAL_ROOT_ID } from '@/lib/constants'
-import { SquareLink } from '@/styles/styled'
 import * as $ from '@/styles/styled/projects'
+import { SquareLink } from '@/styles/styled/shared'
 import { ProjectCarousel } from './project-carousel'
 
 export function ProjectModal({ project }: { project: Project }) {

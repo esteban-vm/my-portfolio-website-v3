@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import { use } from 'react'
 import { browser } from 'react-dom'
 import { FaMoon, FaSun } from 'react-icons/fa'
-import { CircleButton } from '@/styles/styled'
+import { CircleButton } from '@/styles/styled/shared'
 
 export function ThemeButton() {
   use(browser())

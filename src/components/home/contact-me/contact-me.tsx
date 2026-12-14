@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import { FaLinkedin, FaSquareGithub } from 'react-icons/fa6'
 import tw from 'tailwind-styled-components'
-import { GridCard } from '@/styles/styled'
+import { GridCard } from '@/styles/styled/shared'
 import { EmailLink } from './email-link'
 import { MyStatus } from './my-status'
 import { SocialLink } from './social-link'

@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import tw from 'tailwind-styled-components'
 import { NAME } from '@/lib/constants'
-import { GridCard } from '@/styles/styled'
+import { GridCard } from '@/styles/styled/shared'
 
 export async function AboutMe() {
   const t = await getTranslations('about_me')

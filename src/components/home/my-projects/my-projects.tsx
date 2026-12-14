@@ -1,5 +1,5 @@
 import { getAllProjects } from '@/actions'
-import { GridCard } from '@/styles/styled'
+import { GridCard } from '@/styles/styled/shared'
 import { ProjectContainer } from './project-container'
 import { ProjectLink } from './project-link'
 
