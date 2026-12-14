@@ -1,5 +1,3 @@
-'use client'
-
 import type { Project } from '@/types/projects'
 import Image from 'next/image'
 import tw from 'tailwind-styled-components'
@@ -12,17 +10,17 @@ export function ProjectCarousel({ placeholders, screenshots, title }: ProjectCar
       <Carousel id='carousel'>
         {screenshots.map((screenshot, index) => {
           return (
-            <CarouselItem key={index}>
-              <ItemImage
-                $as={Image}
+            <li className='relative shrink-0 grow-0 basis-full snap-center snap-always' key={crypto.randomUUID()}>
+              <Image
                 alt={title}
                 blurDataURL={placeholders[index]}
+                className='object-cover object-center contrast-125'
                 fill
                 placeholder='blur'
                 sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
                 src={screenshot}
               />
-            </CarouselItem>
+            </li>
           )
         })}
       </Carousel>
@@ -51,19 +49,4 @@ const Carousel = tw.ul`
   snap-mandatory
   overflow-x-scroll
   scroll-smooth
-`
-
-const CarouselItem = tw.li`
-  relative
-  shrink-0
-  grow-0
-  basis-full
-  snap-center
-  snap-always
-`
-
-const ItemImage = tw.img`
-  object-cover
-  object-center
-  contrast-125
 `
