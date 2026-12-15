@@ -11,6 +11,7 @@ export const THEME_COOKIE = 'MY_PORTFOLIO_THEME'
 // UI
 export const MODAL_ROOT_ID = 'modal-root'
 export const CONTAINER_ID = 'container'
+export const PROJECT_DESC_ID = 'project-description'
 
 // Metadata
 export const NAME = 'Esteban V.M.'
