@@ -10,7 +10,7 @@ export function ProjectCarousel({ placeholders, screenshots, title }: ProjectCar
       <Carousel id='carousel'>
         {screenshots.map((screenshot, index) => {
           return (
-            <li className='relative shrink-0 grow-0 basis-full snap-center snap-always' key={crypto.randomUUID()}>
+            <Item key={crypto.randomUUID()}>
               <Image
                 alt={title}
                 blurDataURL={placeholders[index]}
@@ -20,7 +20,7 @@ export function ProjectCarousel({ placeholders, screenshots, title }: ProjectCar
                 sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
                 src={screenshot}
               />
-            </li>
+            </Item>
           )
         })}
       </Carousel>
@@ -50,4 +50,13 @@ const Carousel = tw.ul`
   snap-mandatory
   overflow-x-scroll
   scroll-smooth
+`
+
+const Item = tw.li`
+  relative
+  shrink-0
+  grow-0
+  basis-full
+  snap-center
+  snap-always
 `
