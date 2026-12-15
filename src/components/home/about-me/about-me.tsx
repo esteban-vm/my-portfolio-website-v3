@@ -10,7 +10,7 @@ export async function AboutMe() {
     <GridCard className='items-start'>
       <Title>{NAME}</Title>
       <Subtitle>{t('subtitle')}</Subtitle>
-      <About>
+      <About id='about-me'>
         {t.rich('about', {
           important: (chunks) => <span className='font-semibold'>{chunks}</span>,
           name: NAME.slice(0, NAME.indexOf(' ')),
