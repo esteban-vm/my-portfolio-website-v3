@@ -75,10 +75,7 @@ button,
 #project-description {
   @apply text-justify;
   text-justify: inter-word;
-}
 
-#about-me,
-#project-description {
   &::first-letter {
     initial-letter: 2;
     @apply pr-1 font-wellfleet;
