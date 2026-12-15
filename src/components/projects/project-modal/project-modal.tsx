@@ -11,7 +11,7 @@ import tw from 'tailwind-styled-components'
 import { MODAL_ROOT_ID, PROJECT_DESC_ID } from '@/lib/constants'
 import * as $ from '@/styles/styled/projects'
 import { SquareLink } from '@/styles/styled/shared'
-import { ProjectCarousel } from './project-carousel'
+import { ProjectCarousel } from '../project-carousel'
 
 export function ProjectModal({ project }: { project: Project }) {
   use(browser())
