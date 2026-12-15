@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { LuCodeXml, LuExternalLink, LuHouse } from 'react-icons/lu'
 import { getProjectBySlug } from '@/actions'
 import { ProjectCarousel } from '@/components/projects'
+import { PROJECT_DESC_ID } from '@/lib/constants'
 import * as $ from '@/styles/styled/projects'
 import { SquareLink } from '@/styles/styled/shared'
 
@@ -42,7 +43,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <$.Title>{title}</$.Title>
         <$.Middle>
           <ProjectCarousel title={title} {...rest} />
-          <$.Description id='description'>{description}</$.Description>
+          <$.Description id={PROJECT_DESC_ID}>{description}</$.Description>
         </$.Middle>
         <$.Bottom>
           <SquareLink $as={Link} href='/' title={t('home_link')}>
