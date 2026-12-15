@@ -8,7 +8,7 @@ import { browser, createPortal } from 'react-dom'
 import { IoArrowBackSharp, IoCloseSharp } from 'react-icons/io5'
 import { LuCodeXml, LuExternalLink } from 'react-icons/lu'
 import tw from 'tailwind-styled-components'
-import { MODAL_ROOT_ID } from '@/lib/constants'
+import { MODAL_ROOT_ID, PROJECT_DESC_ID } from '@/lib/constants'
 import * as $ from '@/styles/styled/projects'
 import { SquareLink } from '@/styles/styled/shared'
 import { ProjectCarousel } from './project-carousel'
@@ -35,7 +35,7 @@ export function ProjectModal({ project }: { project: Project }) {
           <$.Title>{title}</$.Title>
           <$.Middle>
             <ProjectCarousel title={title} {...rest} />
-            <$.Description id='description'>{description}</$.Description>
+            <$.Description id={PROJECT_DESC_ID}>{description}</$.Description>
           </$.Middle>
           <$.Bottom>
             <SquareLink href={demo} rel='noopener' target='_blank' title={t('demo_link')}>
