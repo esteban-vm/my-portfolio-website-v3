@@ -98,7 +98,6 @@ const Container = tw.div`
   max-w-7xl
   flex-col
   px-2
-  font-geist
 `
 
 const Content = tw.div`

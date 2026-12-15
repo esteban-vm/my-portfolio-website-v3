@@ -38,6 +38,10 @@
   }
 }
 
+html {
+  @apply font-geist;
+}
+
 body {
   counter-reset: section;
 }
