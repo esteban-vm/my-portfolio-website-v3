@@ -47,9 +47,9 @@ export function ProjectModal({ project }: { project: Project }) {
           </$.Bottom>
         </$.Content>
         <Form method='dialog'>
-          <CloseButton $as='button' title={t('home_link')} type='submit'>
-            <IoCloseSharp className='text-foreground not-lg:hidden' />
-            <IoArrowBackSharp className='text-foreground lg:hidden' />
+          <CloseButton $as='button' className='text-foreground/80!' title={t('home_link')} type='submit'>
+            <IoCloseSharp className='not-lg:hidden' />
+            <IoArrowBackSharp className='lg:hidden' />
           </CloseButton>
         </Form>
       </Container>
