@@ -37,12 +37,12 @@ export const BASE_PROJECTS: BaseProject[] = [
   {
     demo: 'https://react-ai-chatbot-tawny.vercel.app/',
     repo: 'https://github.com/esteban-vm/react-ai-chatbot',
-    screenshots: ['/images/screenshot(1).webp', '/images/screenshot(2).webp', '/images/screenshot(3).webp'],
+    screenshots: ['/images/10.webp', '/images/11.webp', '/images/12.webp'],
   },
   {
     demo: 'https://instagram-clone-v2-mu.vercel.app/',
     repo: 'https://github.com/esteban-vm/instagram-clone-v2',
-    screenshots: ['/images/screenshot(1).webp', '/images/screenshot(2).webp', '/images/screenshot(3).webp'],
+    screenshots: ['/images/13.webp', '/images/14.webp', '/images/15.webp'],
   },
   {
     demo: 'https://snap-tiles-beryl.vercel.app/',
