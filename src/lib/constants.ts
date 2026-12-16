@@ -77,11 +77,11 @@ export const BASE_PROJECTS: BaseProject[] = [
   {
     demo: 'https://bizwizz.vercel.app/',
     repo: 'https://github.com/esteban-vm/bizwizz',
-    screenshots: ['/images/screenshot(1).webp', '/images/screenshot(2).webp', '/images/screenshot(3).webp'],
+    screenshots: ['/images/34.webp', '/images/35.webp', '/images/36.webp'],
   },
   {
     demo: 'https://digisolve-xi.vercel.app/',
     repo: 'https://github.com/esteban-vm/digisolve',
-    screenshots: ['/images/screenshot(1).webp', '/images/screenshot(2).webp', '/images/screenshot(3).webp'],
+    screenshots: ['/images/37.webp', '/images/38.webp', '/images/39.webp'],
   },
 ]
