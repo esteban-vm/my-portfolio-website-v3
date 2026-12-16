@@ -47,12 +47,12 @@ export const BASE_PROJECTS: BaseProject[] = [
   {
     demo: 'https://snap-tiles-beryl.vercel.app/',
     repo: 'https://github.com/esteban-vm/snap-tiles',
-    screenshots: ['/images/screenshot(1).webp', '/images/screenshot(2).webp', '/images/screenshot(3).webp'],
+    screenshots: ['/images/16.webp', '/images/17.webp', '/images/18.webp'],
   },
   {
     demo: 'https://calculator-esteban-vm.vercel.app/',
     repo: 'https://github.com/esteban-vm/calculator',
-    screenshots: ['/images/screenshot(1).webp', '/images/screenshot(2).webp', '/images/screenshot(3).webp'],
+    screenshots: ['/images/19.webp', '/images/20.webp', '/images/21.webp'],
   },
   {
     demo: 'https://connect-4-game-v2.vercel.app/',
