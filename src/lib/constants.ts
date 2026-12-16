@@ -22,17 +22,17 @@ export const BASE_PROJECTS: BaseProject[] = [
   {
     demo: 'https://my-teslo-shop.vercel.app/',
     repo: 'https://github.com/esteban-vm/my-teslo-shop',
-    screenshots: ['/images/screenshot(1).webp', '/images/screenshot(2).webp', '/images/screenshot(3).webp'],
+    screenshots: ['/images/1.webp', '/images/2.webp', '/images/3.webp'],
   },
   {
     demo: 'https://youtube-clone-six-liard.vercel.app/',
     repo: 'https://github.com/esteban-vm/youtube-clone',
-    screenshots: ['/images/screenshot(1).webp', '/images/screenshot(2).webp', '/images/screenshot(3).webp'],
+    screenshots: ['/images/4.webp', '/images/5.webp', '/images/6.webp'],
   },
   {
     demo: 'https://nextflix-jade.vercel.app/',
     repo: 'https://github.com/esteban-vm/nextflix',
-    screenshots: ['/images/screenshot(1).webp', '/images/screenshot(2).webp', '/images/screenshot(3).webp'],
+    screenshots: ['/images/7.webp', '/images/8.webp', '/images/9.webp'],
   },
   {
     demo: 'https://react-ai-chatbot-tawny.vercel.app/',
