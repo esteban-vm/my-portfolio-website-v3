@@ -57,22 +57,22 @@ export const BASE_PROJECTS: BaseProject[] = [
   {
     demo: 'https://connect-4-game-v2.vercel.app/',
     repo: 'https://github.com/esteban-vm/connect-4-game-v2',
-    screenshots: ['/images/screenshot(1).webp', '/images/screenshot(2).webp', '/images/screenshot(3).webp'],
+    screenshots: ['/images/22.webp', '/images/23.webp', '/images/24.webp'],
   },
   {
     demo: 'https://card-game-ruby.vercel.app/',
     repo: 'https://github.com/esteban-vm/card-game',
-    screenshots: ['/images/screenshot(1).webp', '/images/screenshot(2).webp', '/images/screenshot(3).webp'],
+    screenshots: ['/images/25.webp', '/images/26.webp', '/images/27.webp'],
   },
   {
     demo: 'https://zombie-horde-game.vercel.app/',
     repo: 'https://github.com/esteban-vm/zombie-horde-game',
-    screenshots: ['/images/screenshot(1).webp', '/images/screenshot(2).webp', '/images/screenshot(3).webp'],
+    screenshots: ['/images/28.webp', '/images/29.webp', '/images/30.webp'],
   },
   {
     demo: 'https://survival-game-rosy.vercel.app/',
     repo: 'https://github.com/esteban-vm/survival-game',
-    screenshots: ['/images/screenshot(1).webp', '/images/screenshot(2).webp', '/images/screenshot(3).webp'],
+    screenshots: ['/images/31.webp', '/images/32.webp', '/images/33.webp'],
   },
   {
     demo: 'https://bizwizz.vercel.app/',
