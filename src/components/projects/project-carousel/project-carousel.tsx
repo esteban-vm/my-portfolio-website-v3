@@ -38,8 +38,9 @@ const Wrapper = tw.div`
   ring-1
   ring-foreground/30
   md:max-w-lg
-  lg:max-w-2xl
-  xl:max-w-3xl
+  lg:max-w-xl
+  xl:max-w-2xl
+  2xl:max-w-3xl
 `
 
 const Carousel = tw.ul`
