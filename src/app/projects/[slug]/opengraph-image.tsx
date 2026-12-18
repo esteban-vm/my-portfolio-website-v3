@@ -15,11 +15,10 @@ export default async function Image({ params }: ProjectPageProps) {
     <div
       style={{
         alignItems: 'center',
-        background: 'linear-gradient(to bottom, #000, #1a1a1a)',
-        color: 'white',
+        background: 'linear-gradient(to bottom, #0a0a0a, #141414)',
+        color: '#ededed',
         display: 'flex',
         flexDirection: 'column',
-        fontSize: 48,
         height: '100%',
         justifyContent: 'center',
         padding: '80px',
@@ -27,11 +26,9 @@ export default async function Image({ params }: ProjectPageProps) {
       }}
     >
       <h1 style={{ fontSize: 72, fontWeight: 'bold', textAlign: 'center' }}>
-        {NAME} | {project?.title}
+        {NAME} - {project?.title}
       </h1>
-      <p style={{ boxOrient: 'vertical', fontSize: 36, lineClamp: 2, marginTop: 20, opacity: 0.8, overflow: 'hidden' }}>
-        {project?.description}
-      </p>
+      <p style={{ fontSize: 36, marginTop: 20, opacity: 0.8 }}>{project?.description}</p>
     </div>,
     { ...size }
   )
