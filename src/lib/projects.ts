@@ -1,6 +1,6 @@
 import type { ProjectLink } from '@/types/projects'
-import { getTranslations } from 'next-intl/server'
 import path from 'node:path'
+import { getTranslations } from 'next-intl/server'
 import sharp from 'sharp'
 import { PROJECTS_WITH_SLUGS } from './constants'
 
