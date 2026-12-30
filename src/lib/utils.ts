@@ -1,43 +1,7 @@
 import type { ClassValue } from 'clsx'
 import { clsx } from 'clsx'
-import path from 'node:path'
-import sharp from 'sharp'
 import { twMerge } from 'tailwind-merge'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
-}
-
-export async function createPlaceholder(src: string) {
-  try {
-    let input: ArrayBuffer | string
-
-    if (src.startsWith('http')) {
-      const response = await fetch(src)
-      input = await response.arrayBuffer()
-    } else {
-      input = path.join(process.cwd(), 'public', src)
-    }
-
-    const buffer = await sharp(input)
-      .resize({ height: 4 * 7, width: 3 * 7 })
-      .blur()
-      .toFormat('webp')
-      .toBuffer()
-
-    return `data:image/webp;base64,${buffer.toString('base64')}`
-  } catch {
-    return 'data:image/webp;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
-  }
-}
-
-export function createSlug(title: string) {
-  return title
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
 }
