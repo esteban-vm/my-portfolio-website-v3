@@ -2,7 +2,6 @@
 
 import { useLocale, useTranslations } from 'next-intl'
 import { useAction } from 'next-safe-action/hooks'
-import { usePathname, useRouter } from 'next/navigation'
 import { IoLanguage } from 'react-icons/io5'
 import tw from 'tailwind-styled-components'
 import { changeLanguage } from '@/actions'
@@ -12,17 +11,8 @@ import { IconUK } from './icon-uk'
 
 export function LanguageButton() {
   const locale = useLocale()
-  const router = useRouter()
-  const pathname = usePathname()
   const t = useTranslations('header')
-
-  const { execute, isPending } = useAction(changeLanguage, {
-    onSuccess() {
-      if (pathname.startsWith('/projects')) {
-        router.replace('/')
-      }
-    },
-  })
+  const { execute, isPending } = useAction(changeLanguage)
 
   const onLanguageChange = () => {
     execute({ lang: locale === 'en' ? 'es' : 'en' })
