@@ -5,7 +5,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getTranslations } from 'next-intl/server'
 import tw from 'tailwind-styled-components'
 import { Footer, Header } from '@/components/root'
-import { CONTAINER_ID, MODAL_ROOT_ID, NAME, THEME_COOKIE, THEME_STORAGE } from '@/lib/constants'
+import { CONTAINER_ID, GITHUB, MODAL_ROOT_ID, NAME, THEME_COOKIE, THEME_STORAGE } from '@/lib/constants'
 import { Geist, Wellfleet } from '@/lib/fonts'
 import '@/styles/css/globals.css'
 
@@ -13,7 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('metadata')
 
   return {
-    authors: { name: NAME, url: 'https://github.com/esteban-vm' },
+    authors: { name: NAME, url: GITHUB },
+    creator: NAME,
     description: t('description'),
     generator: 'Next.js',
     keywords: [t('keywords.1'), t('keywords.2'), t('keywords.3'), t('keywords.4')],
