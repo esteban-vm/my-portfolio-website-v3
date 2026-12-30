@@ -8,8 +8,11 @@ export interface Project extends BaseProject, ProjectLink {
   placeholders: string[]
 }
 
-export interface ProjectLink {
+export interface ProjectLink extends Pick<ProjectWithSlug, 'slug'> {
   description: string
-  slug: string
   title: string
+}
+
+export interface ProjectWithSlug extends BaseProject {
+  slug: string
 }
