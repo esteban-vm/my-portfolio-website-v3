@@ -1,4 +1,4 @@
-import type { BaseProject } from '@/types/projects'
+import type { BaseProject, ProjectWithSlug } from '@/types/projects'
 
 // i18n
 export const LOCALES = ['en', 'es'] as const
@@ -16,72 +16,80 @@ export const PROJECT_DESC_ID = 'project-description'
 // Metadata
 export const NAME = 'Esteban V.M.'
 export const EMAIL = 'estebanvm1990@gmail.com'
+export const GITHUB = 'https://github.com/esteban-vm/'
 
 // Projects
 export const BASE_PROJECTS: BaseProject[] = [
   {
     demo: 'https://my-teslo-shop.vercel.app/',
-    repo: 'https://github.com/esteban-vm/my-teslo-shop',
+    repo: GITHUB + 'my-teslo-shop',
     screenshots: ['/images/1.webp', '/images/2.webp', '/images/3.webp'],
   },
   {
     demo: 'https://youtube-clone-six-liard.vercel.app/',
-    repo: 'https://github.com/esteban-vm/youtube-clone',
+    repo: GITHUB + 'youtube-clone',
     screenshots: ['/images/4.webp', '/images/5.webp', '/images/6.webp'],
   },
   {
     demo: 'https://nextflix-jade.vercel.app/',
-    repo: 'https://github.com/esteban-vm/nextflix',
+    repo: GITHUB + 'nextflix',
     screenshots: ['/images/7.webp', '/images/8.webp', '/images/9.webp'],
   },
   {
     demo: 'https://react-ai-chatbot-tawny.vercel.app/',
-    repo: 'https://github.com/esteban-vm/react-ai-chatbot',
+    repo: GITHUB + 'react-ai-chatbot',
     screenshots: ['/images/10.webp', '/images/11.webp', '/images/12.webp'],
   },
   {
     demo: 'https://instagram-clone-v2-mu.vercel.app/',
-    repo: 'https://github.com/esteban-vm/instagram-clone-v2',
+    repo: GITHUB + 'instagram-clone-v2',
     screenshots: ['/images/13.webp', '/images/14.webp', '/images/15.webp'],
   },
   {
     demo: 'https://snap-tiles-beryl.vercel.app/',
-    repo: 'https://github.com/esteban-vm/snap-tiles',
+    repo: GITHUB + 'snap-tiles',
     screenshots: ['/images/16.webp', '/images/17.webp', '/images/18.webp'],
   },
   {
     demo: 'https://calculator-esteban-vm.vercel.app/',
-    repo: 'https://github.com/esteban-vm/calculator',
+    repo: GITHUB + 'calculator',
     screenshots: ['/images/19.webp', '/images/20.webp', '/images/21.webp'],
   },
   {
     demo: 'https://connect-4-game-v2.vercel.app/',
-    repo: 'https://github.com/esteban-vm/connect-4-game-v2',
+    repo: GITHUB + 'connect-4-game-v2',
     screenshots: ['/images/22.webp', '/images/23.webp', '/images/24.webp'],
   },
   {
     demo: 'https://card-game-ruby.vercel.app/',
-    repo: 'https://github.com/esteban-vm/card-game',
+    repo: GITHUB + 'card-game',
     screenshots: ['/images/25.webp', '/images/26.webp', '/images/27.webp'],
   },
   {
     demo: 'https://zombie-horde-game.vercel.app/',
-    repo: 'https://github.com/esteban-vm/zombie-horde-game',
+    repo: GITHUB + 'zombie-horde-game',
     screenshots: ['/images/28.webp', '/images/29.webp', '/images/30.webp'],
   },
   {
     demo: 'https://survival-game-rosy.vercel.app/',
-    repo: 'https://github.com/esteban-vm/survival-game',
+    repo: GITHUB + 'survival-game',
     screenshots: ['/images/31.webp', '/images/32.webp', '/images/33.webp'],
   },
   {
     demo: 'https://bizwizz.vercel.app/',
-    repo: 'https://github.com/esteban-vm/bizwizz',
+    repo: GITHUB + 'bizwizz',
     screenshots: ['/images/34.webp', '/images/35.webp', '/images/36.webp'],
   },
   {
     demo: 'https://digisolve-xi.vercel.app/',
-    repo: 'https://github.com/esteban-vm/digisolve',
+    repo: GITHUB + 'digisolve',
     screenshots: ['/images/37.webp', '/images/38.webp', '/images/39.webp'],
   },
 ]
+
+export const PROJECTS_WITH_SLUGS: ProjectWithSlug[] = BASE_PROJECTS.map((project) => {
+  return {
+    ...project,
+    slug: project.repo.replace(GITHUB, ''),
+  }
+})
