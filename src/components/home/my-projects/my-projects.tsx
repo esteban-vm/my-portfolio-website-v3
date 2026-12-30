@@ -1,10 +1,10 @@
-import { getAllProjects } from '@/actions'
+import { getProjectLinks } from '@/actions'
 import { GridCard } from '@/styles/styled/shared'
 import { ProjectContainer } from './project-container'
 import { ProjectLink } from './project-link'
 
 export async function MyProjects() {
-  const { data: projects } = await getAllProjects()
+  const { data: projects } = await getProjectLinks()
 
   return (
     <GridCard className='items-start'>
